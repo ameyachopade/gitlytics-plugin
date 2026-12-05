@@ -130,7 +130,7 @@ See [mcp_config.local.json](mcp_config.local.json) for the local stdio configura
 | `repo_intelligence` | `read:traffic` | Returns traffic anomalies, 7d pre/post release impact markers, and deterministic 8-check OSS launch readiness scores. |
 | `repo_health` | `read:analysis` (`write:refresh` to run) | Reads diff-aware AI health scorecards (`score_history` + `progress_since_last`), key areas, and recommendations, or runs a fresh audit (`run=true`, 6h cooldown). |
 | `package_telemetry` | `read:traffic` | Queries or links PyPI, npm, crates.io, and Docker Hub download telemetry for a repository alongside GitHub clone conversion metrics. |
-| `manage_portfolio` | `read:traffic` (`write:portfolio` to edit/brief) | Reads, updates, views private visit analytics, or generates a Groq recruiter brief for your live portfolio at `portfolio.gitlytics.dev/<slug>`. |
+| `manage_portfolio` | `read:traffic` (`write:portfolio` to edit/brief) | Reads, updates, views private visit analytics, or generates an AI recruiter brief for your live portfolio at `portfolio.gitlytics.dev/<slug>`. |
 
 ### Interactive MCP Apps (SEP-1865)
 
@@ -141,7 +141,7 @@ Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity)
 | **Gitlytics Traffic Dashboard** (`ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, and Side Pane + Full-Page Sidebar entrypoints. |
 | **Gitlytics AI Health Scorecard** (`ui://gitlytics/health-scorecard.html`) | `repo_health` | Radial health gauge, score history sparkline, Resolved vs Still Open audit progression badges, expandable directory Key Areas, interactive Action Checklist, and live Traffic Snapshot tab. |
 | **Gitlytics Badge & Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, batch reordering, and live `+ Add Tech Badge` composer. |
-| **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `manage_portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and Groq recruiter brief inside chat. |
+| **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `manage_portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and AI recruiter brief inside chat. |
 
 All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
 
