@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "gitlytics",
   "displayName": "Gitlytics",
-  "version": "1.1.0",
-  "description": "Git Intelligence for Teams & AI Agents: 3 interactive 4-mode MCP Apps (Workspace, AI Health, Widget Studio), persistent repository telemetry, anomaly intelligence, and 50-theme SVG/2x PNG README widgets.",
+  "version": "1.2.0",
+  "description": "Git Intelligence for Teams & AI Agents: 10 canonical forge-agnostic MCP tools, 4 interactive MCP Apps (Workspace, AI Health, Widget Studio, Portfolio Preview), persistent repository telemetry, package analytics, and 50-theme SVG/2x PNG README widgets.",
   "logo": "assets/logo.png",
   "author": {
     "name": "Gitlytics",

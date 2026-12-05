@@ -24,7 +24,7 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: 3 interactive 4-mode MCP Apps (**Workspace**, **AI Health**, **Widget Studio**), persistent repository telemetry, anomaly signals, and 50-theme SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: 10 canonical forge-agnostic MCP tools, 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, release impact, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
 
 </div>
 
@@ -52,8 +52,8 @@ npx skills add ameyachopade/gitlytics-plugin@gitlytics-automation -g
 ### 2. Connect the Hosted Cloud MCP Server (Zero Python / Zero Key Required)
 
 Choose the endpoint that matches your workflow:
-* **1-Click OAuth 2.1 Sign-In (All 12 tools - public + private workspace):** `https://api.gitlytics.dev/mcp-oauth`
-* **Zero-Login Public Mode (6 public widget, batch badge, logo, profile & star-history tools immediately):** `https://api.gitlytics.dev/mcp`
+* **1-Click OAuth 2.1 Sign-In (All 10 canonical tools - public + private workspace + portfolio):** `https://api.gitlytics.dev/mcp-oauth`
+* **Zero-Login Public Mode (4 public widget, batch badge, logo, profile & star-history tools immediately):** `https://api.gitlytics.dev/mcp`
 * **Headless / CI Fallback:** `https://api.gitlytics.dev/mcp` with a scoped `glt_live_...` API key from [dashboard.gitlytics.dev/integrations](https://dashboard.gitlytics.dev/integrations).
 
 **Antigravity / Cursor / Windsurf / VS Code / OpenCode (`mcp_config.json` / `mcp.json` - 1-Click OAuth 2.1 Sign-In):**
@@ -82,7 +82,7 @@ Choose the endpoint that matches your workflow:
 
 **CLI Agents (Claude Code / Codex):**
 ```bash
-# Claude Code - 1-click OAuth 2.1 sign-in (all 12 tools)
+# Claude Code - 1-click OAuth 2.1 sign-in (all 10 canonical tools)
 claude mcp add --transport http gitlytics https://api.gitlytics.dev/mcp-oauth
 
 # Claude Code - zero-login public tools only
@@ -109,41 +109,40 @@ See [mcp_config.local.json](mcp_config.local.json) for the local stdio configura
 
 ---
 
-## Exposed MCP Tools
+## Exposed MCP Tools (10 Canonical Forge-Agnostic Tools)
 
 ### Public Tools (No API Key Needed)
 
 | Tool | Purpose |
 | :--- | :--- |
-| `list_widget_catalog` | Lists all 50 profile cards, 50 themes, 20 visual variants, shapes, and tech logo totals (supports `sections` and `compact` filters). |
-| `search_tech_logos` | Searches the 200 verified tech logo slugs by single `query` or batch `queries` (up to 25 technologies in 1 call, with alias resolution). |
-| `build_widget_embed` | Validates parameters and generates SVG URLs, Markdown, HTML, and light/dark `<picture>` embeds for a single widget (cards, tech/static/live/PyPI/npm/skills badges, logos, charts, star history; supports `href` and `format`). |
-| `build_widget_batch` | Validates and generates up to 30 badges, cards, logos, or charts in 1 call with shared `defaults`, README `layout` assembly, `include_items`, and partial error recovery. |
-| `get_public_github_profile` | Fetches cached public GitHub user stats and top public repositories. |
-| `get_public_star_history` | Returns cached cumulative star history and next star milestone projection. |
+| `widget_catalog` | Lists all 50 profile cards, 50 themes, 20 visual variants, shapes, and searches the 200 verified tech logo slugs (`logo_queries` supports up to 25 technologies in 1 call). |
+| `widget_embed` | Validates parameters and generates single or batch (up to 30 `items`) SVG URLs, Markdown, HTML, and light/dark `<picture>` embeds with shared `defaults` and layout assembly. |
+| `open_widget_studio` | Launches the interactive **Gitlytics Badge & Widget Studio** MCP App with live split light/dark preview and catalog search. |
+| `public_profile` | Fetches cached public GitHub user stats, top repositories, and optional cumulative star history & milestone projection. |
 
 ### Authenticated Cloud Tools (OAuth 2.1 or `glt_live_...` Scoped API Key)
 
 | Tool | Required Scope | Purpose |
 | :--- | :--- | :--- |
-| `list_connected_repos` | `read:traffic` | Lists repositories connected to your Gitlytics Cloud workspace. |
-| `get_workspace_summary` | `read:traffic` | Aggregates views, visitors, clones, stars, forks, and optional cached AI health scores (`include_health=true`, requires `read:analysis`) across all connected repositories in 1 call. |
-| `get_repo_traffic` | `read:traffic` | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; supports `daily`, `weekly`, or `summary` granularity). |
-| `get_ai_health_analysis` | `read:analysis` | Reads cached AI health scorecards, key areas, dev focus, and recommendations (falls back to last saved run with `stale: true` if >24h old). |
-| `trigger_ai_analysis` | `write:refresh` | Runs an on-demand Deep AI Health Analysis when no fresh (<24h) cache exists (6h per-repo cooldown + daily budget). |
-| `trigger_repo_refresh` | `write:refresh` | Triggers a cooldown-bounded on-demand traffic sync from GitHub. |
+| `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, anomaly signals, and optional cached AI health scores (`include_health=true`, requires `read:analysis`) across your workspace in 1 call. |
+| `repo_traffic` | `read:traffic` (`write:refresh` to sync) | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; `daily`, `weekly`, or `summary`), or triggers an on-demand cooldown-bounded refresh (`refresh=true`). |
+| `repo_intelligence` | `read:traffic` | Returns traffic anomalies, 7d pre/post release impact markers, and deterministic 8-check OSS launch readiness scores. |
+| `repo_health` | `read:analysis` (`write:refresh` to run) | Reads diff-aware AI health scorecards (`score_history` + `progress_since_last`), key areas, and recommendations, or runs a fresh audit (`run=true`, 6h cooldown). |
+| `package_telemetry` | `read:traffic` | Queries or links PyPI, npm, crates.io, and Docker Hub download telemetry for a repository alongside GitHub clone conversion metrics. |
+| `manage_portfolio` | `read:traffic` (`write:portfolio` to edit/brief) | Reads, updates, views private visit analytics, or generates a Groq recruiter brief for your live portfolio at `portfolio.gitlytics.dev/<slug>`. |
 
 ### Interactive MCP Apps (SEP-1865)
 
-Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity) automatically render interactive UI views while CLI and text-only agents continue receiving compact structured JSON:
+Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity) automatically render 4 interactive UI views while CLI and text-only agents continue receiving compact structured JSON:
 
 | MCP App (`ui://` Resource) | Triggered By | Highlights |
 | :--- | :--- | :--- |
-| **Gitlytics Traffic Dashboard** (`ui://gitlytics/traffic-dashboard.html`) | `get_workspace_summary`, `get_repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, Markdown export, and both Side Pane (`aux_pane`) + Full-Page Sidebar (`global`) entrypoints. |
-| **Gitlytics AI Health Scorecard** (`ui://gitlytics/health-scorecard.html`) | `get_ai_health_analysis`, `trigger_ai_analysis` | Radial health gauge with tier badge, expandable directory Key Areas, interactive Action Checklist with progress bar and per-item chat actions, plus an on-demand Traffic Snapshot tab. |
-| **Gitlytics Badge & Widget Studio** (`ui://gitlytics/badge-studio.html`) | `build_widget_embed`, `build_widget_batch` | Dynamic catalog loading (all 50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dark/Light/Clay/Grid canvases, Zoom, Dual Light/Dark Split View, per-item batch reordering, and live `+ Add Tech Badge` search composer. |
+| **Gitlytics Traffic Dashboard** (`ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, and Side Pane + Full-Page Sidebar entrypoints. |
+| **Gitlytics AI Health Scorecard** (`ui://gitlytics/health-scorecard.html`) | `repo_health` | Radial health gauge, score history sparkline, Resolved vs Still Open audit progression badges, expandable directory Key Areas, interactive Action Checklist, and live Traffic Snapshot tab. |
+| **Gitlytics Badge & Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, batch reordering, and live `+ Add Tech Badge` composer. |
+| **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `manage_portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and Groq recruiter brief inside chat. |
 
-All three apps also implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
+All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
 
 ### MCP Resources & Prompts
 
@@ -199,10 +198,11 @@ python scripts/validate_plugin.py
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`fetch`, `sync`, `stars`, `dashboard`, `mcp`), and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
+| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`fetch`, `sync`, `doctor`, `report`, `analyze`, `stars`, `dashboard`, `mcp`), and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
 | **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official Antigravity plugin, MCP configs & 4 Vercel Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
+| **Gitlytics Portfolio** | One-stop verified recruiter portfolio across GitHub, 12 coding/AI platforms, packages & Visual PDF export | [portfolio.gitlytics.dev](https://portfolio.gitlytics.dev) |
 | **Gitlytics Web & Docs** | Official Homepage, Docs Hub & Engineering Blog | [gitlytics.dev](https://gitlytics.dev) / [docs.gitlytics.dev](https://docs.gitlytics.dev) / [blog.gitlytics.dev](https://blog.gitlytics.dev) |
 | **Gitlytics Cloud Dashboard** | Hosted Analytics Dashboard, Embed Studio & MCP OAuth Consent UI | [dashboard.gitlytics.dev](https://dashboard.gitlytics.dev) |
 | **Gitlytics Hosted API & MCP** | 50-card / 200-logo SVG engine & Streamable HTTP MCP server (`/mcp-oauth` & `/mcp`) | [api.gitlytics.dev](https://api.gitlytics.dev) |
