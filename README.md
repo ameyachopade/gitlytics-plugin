@@ -25,7 +25,7 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: 10 canonical forge-agnostic MCP tools, 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, release impact, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: 10 canonical forge-agnostic MCP tools (MCP 2025/2026 `outputSchema`, concise defaults, Pre-Edit Behavioral Risk Gate, 4-pillar health scorecard), 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
 
 </div>
 
@@ -54,8 +54,9 @@ npx skills add ameyachopade/gitlytics-plugin@gitlytics-automation -g
 
 Choose the endpoint that matches your workflow:
 * **1-Click OAuth 2.1 Sign-In (All 10 canonical tools - public + private workspace + portfolio):** `https://api.gitlytics.dev/mcp-oauth`
-* **Zero-Login Public Mode (4 public widget, batch badge, logo, profile & star-history tools immediately):** `https://api.gitlytics.dev/mcp`
+* **Zero-Login Public Mode (5 public widget, batch badge, logo, profile, star-history & package telemetry tools immediately):** `https://api.gitlytics.dev/mcp`
 * **Headless / CI Fallback:** `https://api.gitlytics.dev/mcp` with a scoped `glt_live_...` API key from [dashboard.gitlytics.dev/integrations](https://dashboard.gitlytics.dev/integrations).
+* **Optional Per-Request Security Headers:** Send `X-MCP-Readonly: true` to block writes/refreshes, and/or `X-MCP-Lockdown: true` to redact untrusted free-text prose (prompt-injection defense) while preserving measured metrics.
 
 **Antigravity / Cursor / Windsurf / VS Code / OpenCode (`mcp_config.json` / `mcp.json` - 1-Click OAuth 2.1 Sign-In):**
 ```json
@@ -96,41 +97,57 @@ codex mcp add gitlytics --url https://api.gitlytics.dev/mcp-oauth
 **Headless / CI API Key Fallback:**
 Pass `Authorization: Bearer ${GITLYTICS_API_KEY}` in your client's `headers` on `https://api.gitlytics.dev/mcp` (or `--header "Authorization: Bearer ${GITLYTICS_API_KEY}"` in Claude Code).
 
-### 3. Optional Local/Offline Stdio Mode (`gitlytics[mcp]`)
+### 3. Optional Local/Offline Stdio Mode (`gitlytics v0.12.0+`)
 
-For privacy-first users querying local `traffic_*.csv` archives without touching Gitlytics Cloud:
+For privacy-first users querying local `traffic_*.csv` archives or running pure-Git pre-edit risk gates without touching Gitlytics Cloud:
 
 ```bash
-pip install "gitlytics[mcp]"
+pip install "gitlytics>=0.12.0"
 export GITLYTICS_TOKEN="your_github_token_in_env"
+
+# Local stdio MCP server (zero extra MCP dependencies; exposes local_vault_summary,
+# local_query_csv_vault, local_fetch_traffic, local_sync_archive, local_star_history,
+# local_build_widget_embed, local_build_widget_batch, and analyze_local_repo / local_analyze_repo)
 gitlytics mcp --data-dir ./data
+
+# Pure-Git offline behavioral risk gate & 4-pillar health analysis (zero token required)
+gitlytics analyze . --files src/auth.py src/router.py --bucket source_code --profile auto --json
+gitlytics analyze . --staged --json
 ```
 
-See [mcp_config.local.json](mcp_config.local.json) for the local stdio configuration template.
+Local analysis automatically loads declarative repository rules from `.gitlytics.yml` (or `.gitlytics.yaml`). See [mcp_config.local.json](mcp_config.local.json) for the local stdio configuration template.
 
 ---
 
 ## Exposed MCP Tools (10 Canonical Forge-Agnostic Tools)
 
+All 10 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`, server `v2.0.0`) define strict `inputSchema` + `outputSchema`, return compact `structuredContent` with a uniform top-level `meta` envelope, default to `response_format="concise"` (pass `"detailed"` for full records), and support opaque `limit`/`cursor` pagination on list-returning endpoints.
+
 ### Public Tools (No API Key Needed)
 
 | Tool | Purpose |
 | :--- | :--- |
-| `widget_catalog` | Lists all 50 profile cards, 50 themes, 20 visual variants, shapes, and searches the 200 verified tech logo slugs (`logo_queries` supports up to 25 technologies in 1 call). |
-| `widget_embed` | Validates parameters and generates single or batch (up to 30 `items`) SVG URLs, Markdown, HTML, and light/dark `<picture>` embeds with shared `defaults` and layout assembly. |
-| `open_widget_studio` | Launches the interactive **Gitlytics Badge & Widget Studio** MCP App with live split light/dark preview and catalog search. |
-| `public_profile` | Fetches cached public GitHub user stats, top repositories, and optional cumulative star history & milestone projection. |
+| `widget_catalog` | Lists all 50 profile cards, 50 themes, 20 visual variants, shapes, and searches the 200 verified tech logo slugs (`section="logos"` + `query` or `queries=[...]` up to 25 technologies in 1 call; supports `sections`, `compact`, `limit`/`cursor`, `response_format`). |
+| `widget_embed` | Validates parameters and generates single or batch (up to 30 `items`) SVG URLs, Markdown, HTML, and light/dark `<picture>` embeds with shared `defaults`, `layout`, `on_error`, and `include_items`. |
+| `open_widget_studio` | Launches the interactive **Gitlytics Widget Studio** MCP App (`theme`, `variant`) with live split light/dark preview, 2x PNG export, and catalog search. |
+| `public_profile` | Fetches cached public GitHub user stats (`username`), top repositories, and optional cumulative star history & milestone projection (`owner`, `repo`, `include_star_history`, `limit`, `response_format`). |
+| `package_telemetry` | Fetches Valkey-cached download counts (`downloads_last_day`/`week`/`month`) and latest version metadata for `ecosystem` (`pypi`, `npm`, `crates`, `docker`) and `package` (`response_format`). |
 
 ### Authenticated Cloud Tools (OAuth 2.1 or `glt_live_...` Scoped API Key)
 
 | Tool | Required Scope | Purpose |
 | :--- | :--- | :--- |
-| `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, anomaly signals, and optional cached AI health scores (`include_health=true`, requires `read:analysis`) across your workspace in 1 call. |
-| `repo_traffic` | `read:traffic` (`write:refresh` to sync) | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; `daily`, `weekly`, or `summary`), or triggers an on-demand cooldown-bounded refresh (`refresh=true`). |
-| `repo_intelligence` | `read:traffic` | Returns traffic anomalies, 7d pre/post release impact markers, and deterministic 8-check OSS launch readiness scores. |
-| `repo_health` | `read:analysis` (`write:refresh` to run) | Reads diff-aware AI health scorecards (`score_history` + `progress_since_last`), key areas, and recommendations, or runs a fresh audit (`run=true`, 6h cooldown). |
-| `package_telemetry` | `read:traffic` | Queries or links PyPI, npm, crates.io, and Docker Hub download telemetry for a repository alongside GitHub clone conversion metrics. |
-| `manage_portfolio` | `read:traffic` (`write:portfolio` to edit/brief) | Reads, updates, views private visit analytics, or generates an AI recruiter brief for your live portfolio at `portfolio.gitlytics.dev/<slug>`. |
+| `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, and anomaly signals (`include=["repos", "summary", "anomalies"]`), plus optional cached AI health scores (`include_health=true`, requires `read:analysis`), with `response_format` and `limit`/`cursor` pagination. |
+| `repo_traffic` | `read:traffic` (`write:refresh` to sync) | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; `daily`, `weekly`, or `summary`; `response_format` + `limit`/`cursor`), or triggers an on-demand cooldown-bounded refresh (`refresh=true`, 5m cooldown). |
+| `repo_intelligence` | `read:traffic` (`read:analysis` enriches findings) | Runs the **Pre-Edit Behavioral Risk Gate** (`files=[...]` 1..50 paths + `bucket_filter="source_code"|"tests"|"docs"|"config_manifest"|"generated_vendor"|"all"` returning `risk_level`, `file_profiles`, `missing_cochange_files`, `matched_rules`, `suggested_reviewers`, `head_ci_status`, `guardrail_checks`), **period-over-period comparison** (`compare_periods=true`), traffic anomalies, 7d pre/post release impact (`include_releases`, `release_tag`), 8-check OSS readiness (`include_readiness`), and linked package telemetry (`include_packages`), with `response_format` and `limit`/`cursor`. |
+| `repo_health` | `read:analysis` (`write:refresh` to run) | Reads the unified **4-pillar health scorecard** (`health_score_breakdown` tailored to `solo_oss` or `team` profile modes), explicit **Measured vs AI Synthesis provenance** (`provenance.metrics="measured"`, `provenance.narrative="ai_synthesis"|"stale_ai_synthesis"|"deterministic_fallback"`), `working_agreements`, `deterministic_recommendations`, `engineering_findings`, `score_history`, and `progress_since_last` (`include_history`, `response_format`, `limit`/`cursor`), or runs a fresh audit (`refresh=true`, 6h cooldown). |
+| `manage_portfolio` | `read:traffic` or `read:analysis` (`write:portfolio` to edit/brief) | Reads (`action="get"`), updates (`action="update"`), views private visit analytics, or generates an AI recruiter brief (`action="generate_brief"`) for your live portfolio at `portfolio.gitlytics.dev/<slug>` (`response_format`). |
+
+### Request Security Policies & App-Only UI Helpers
+
+* **Read-Only Guard (`X-MCP-Readonly: true`):** Blocks all mutating or live-refresh MCP calls (`manage_portfolio(action="update"|"generate_brief")`, `repo_traffic(refresh=true)`, `repo_health(refresh=true)`) with `code="readonly_mode"`.
+* **Prompt-Injection Lockdown (`X-MCP-Lockdown: true`):** Redacts untrusted free-text prose fields (bios, commit/PR bodies, release notes, AI narratives) with `[redacted by X-MCP-Lockdown]` while preserving measured structural metrics and setting `meta.lockdown_applied: true`.
+* **Hidden App-Only UI Helpers (`visibility: ["app"]`):** `app_switch_window` and `app_filter_findings` are omitted from standard LLM `tools/list` (zero LLM context overhead) while callable directly by interactive MCP Apps via `tools/call` for instant time-window switching and finding filters.
 
 ### Interactive MCP Apps (SEP-1865)
 
@@ -138,9 +155,9 @@ Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity)
 
 | MCP App (`ui://` Resource) | Triggered By | Highlights |
 | :--- | :--- | :--- |
-| **Gitlytics Traffic Dashboard** (`ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, and Side Pane + Full-Page Sidebar entrypoints. |
-| **Gitlytics AI Health Scorecard** (`ui://gitlytics/health-scorecard.html`) | `repo_health` | Radial health gauge, score history sparkline, Resolved vs Still Open audit progression badges, expandable directory Key Areas, interactive Action Checklist, and live Traffic Snapshot tab. |
-| **Gitlytics Badge & Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, batch reordering, and live `+ Add Tech Badge` composer. |
+| **Gitlytics Workspace** (`ui://gitlytics/workspace.html`; legacy alias `ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, and instant `app_switch_window` time-window switching. |
+| **Gitlytics AI Health** (`ui://gitlytics/health-scorecard.html`) | `repo_health` | Radial 4-pillar health gauge (`solo_oss`/`team`), Measured vs AI Synthesis provenance badges, working agreements, score history sparkline, Resolved vs Still Open progression, and instant `app_filter_findings` filtering. |
+| **Gitlytics Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, 2x PNG export, batch reordering, and live `+ Add Tech Badge` composer. |
 | **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `manage_portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and AI recruiter brief inside chat. |
 
 All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
@@ -162,8 +179,8 @@ All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode 
 | :--- | :--- |
 | [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 20 visual variants, charts, and light/dark `<picture>` layouts. |
 | [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars badges, and PyPI version badges. |
-| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, clone-to-visitor conversion analysis, star projections, and AI health scorecards. |
-| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, local `gitlytics sync` cron jobs, and safe self-hosted dashboards. |
+| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, period comparisons, clone-to-visitor conversion analysis, star projections, and 4-pillar AI health scorecards. |
+| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, local `gitlytics sync` cron jobs, `.gitlytics.yml` risk-gate rules, `gitlytics analyze --staged`, and safe self-hosted dashboards. |
 
 ---
 

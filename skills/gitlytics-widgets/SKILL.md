@@ -15,19 +15,20 @@ Create cohesive, visually sharp, and 100% server-validated GitHub README widgets
 
 ## Non-Negotiable Rules
 
-1. **Discover before choosing.** Call `widget_catalog` (with `sections`, `compact=True`, or `logo_queries=[...]`) before selecting any `card_type`, `theme`, `variant`, `shape`, or `slug`. Never guess identifiers from memory.
-2. **Validate every URL.** Call `widget_embed` (supports both single widgets and batch `items` up to 30 in 1 call with shared `defaults`). Never hand-craft query strings that bypass validation.
+1. **Discover before choosing.** Call `widget_catalog` (with `sections`, `compact=True`, `limit`/`cursor`, or `section="logos"` + `queries=[...]` for up to 25 technologies) before selecting any `card_type`, `theme`, `variant`, `shape`, or `slug`. Never guess identifiers from memory.
+2. **Validate every URL.** Call `widget_embed` (supports both single widgets and batch `items` up to 30 in 1 call with shared `defaults`, returning strict `outputSchema`-validated `structuredContent`). Never hand-craft query strings that bypass validation.
 3. **Visual coherence.** Pick ONE cohesive theme family (or a matched dark + light pair using `<picture>`) and ONE primary visual variant (`clay`, `bento`, `flat`, `glass`, `neobrutal`, `terminal`, etc.) across all widgets in the same README, passing them once in `widget_embed(defaults={...})`.
-4. **No auth required.** All widget discovery and embed tools are public read-only endpoints and work even without a Gitlytics API key.
+4. **No auth required.** All widget discovery and embed tools (`widget_catalog`, `widget_embed`, `open_widget_studio`) are public read-only endpoints and work even without a Gitlytics API key.
 
 ## Workflow
 
 ### Step 1: Audit Context
-- For a **repository README**: inspect manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Dockerfile`, `.github/workflows/`) to identify the real tech stack, package name (PyPI if Python), and `owner/repo`.
+- For a **repository README**: inspect manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Dockerfile`, `.github/workflows/`) to identify the real tech stack, package name (PyPI/npm if applicable), and `owner/repo`.
 - For a **GitHub profile README**: confirm the GitHub `username` and desired tone (clean studio, developer dark, retro terminal, high-contrast minimal, etc.).
 
 ### Step 2: Query Authoritative Registries
-- Call `widget_catalog` (optionally filtering by `category`, `light_only`, `sections`, `compact=True`, and `logo_queries=[...]` for up to 25 tech terms at once) to inspect available card slugs, themes, variants, shapes, and verified logo slugs. For architecture concepts without a brand logo (e.g. `RAG`, `MCP`, `GraphQL Federation`), use `kind="static_badge"`.
+- Call `widget_catalog(sections=["cards", "themes", "variants", "shapes"], compact=True, response_format="concise")` (optionally filtering by `category`, `light_only`, `limit`, `cursor`) to inspect available card slugs, themes, variants, and shapes.
+- Call `widget_catalog(section="logos", queries=[...])` (up to 25 tech terms in 1 call) to resolve verified tech logo slugs. For architecture concepts without a brand logo (e.g. `RAG`, `MCP`, `GraphQL Federation`), use `kind="static_badge"`.
 
 ### Step 3: Build Validated Embeds
 Call `widget_embed` for single or batch widgets (pass `items=[...]` up to 30 per call with shared `defaults`, `format`, and optional `layout="inline_markdown"` / `"centered_html"`), or call `open_widget_studio` to launch the interactive studio MCP App:
