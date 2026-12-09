@@ -127,7 +127,7 @@ All 10 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`, server `v2
 
 | Tool | Purpose |
 | :--- | :--- |
-| `widget_catalog` | Lists all 50 profile cards, 50 themes, 20 visual variants, shapes, and searches the 200 verified tech logo slugs (`section="logos"` + `query` or `queries=[...]` up to 25 technologies in 1 call; supports `sections`, `compact`, `limit`/`cursor`, `response_format`). |
+| `widget_catalog` | Lists all 50 profile cards, 50 themes, 50 visual variants, shapes, and searches the 200 verified tech logo slugs (`section="logos"` + `query` or `queries=[...]` up to 25 technologies in 1 call; supports `sections`, `compact`, `limit`/`cursor`, `response_format`). |
 | `widget_embed` | Validates parameters and generates single or batch (up to 30 `items`) SVG URLs, Markdown, HTML, and light/dark `<picture>` embeds with shared `defaults`, `layout`, `on_error`, and `include_items`. |
 | `open_widget_studio` | Launches the interactive **Gitlytics Widget Studio** MCP App (`theme`, `variant`) with live split light/dark preview, 2x PNG export, and catalog search. |
 | `public_profile` | Fetches cached public GitHub user stats (`username`), top repositories, and optional cumulative star history & milestone projection (`owner`, `repo`, `include_star_history`, `limit`, `response_format`). |
@@ -157,7 +157,7 @@ Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity)
 | :--- | :--- | :--- |
 | **Gitlytics Workspace** (`ui://gitlytics/workspace.html`; legacy alias `ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, AI Health sub-tab, and instant `app_switch_window` time-window switching. |
 | **Gitlytics AI Health** (`ui://gitlytics/health-scorecard.html`) | `repo_health` | Radial 4-pillar health gauge (`solo_oss`/`team`), Measured vs AI Synthesis provenance badges, working agreements, score history sparkline, Resolved vs Still Open progression, and instant `app_filter_findings` filtering. |
-| **Gitlytics Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 20 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, 2x PNG export, batch reordering, and live `+ Add Tech Badge` composer. |
+| **Gitlytics Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widget_embed`, `open_widget_studio` | Dynamic catalog loading (50 themes, 50 variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, 2x PNG export, batch reordering, and live `+ Add Tech Badge` composer. |
 | **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `manage_portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and AI recruiter brief inside chat. |
 
 All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
@@ -177,7 +177,7 @@ All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode 
 
 | Skill | Focus |
 | :--- | :--- |
-| [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 20 visual variants, charts, and light/dark `<picture>` layouts. |
+| [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 50 visual variants, charts, and light/dark `<picture>` layouts. |
 | [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars badges, and PyPI version badges. |
 | [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, period comparisons, clone-to-visitor conversion analysis, star projections, and 4-pillar AI health scorecards. |
 | [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, local `gitlytics sync` cron jobs, `.gitlytics.yml` risk-gate rules, `gitlytics analyze --staged`, and safe self-hosted dashboards. |

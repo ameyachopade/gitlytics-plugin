@@ -11,7 +11,7 @@ description: >-
 
 # Gitlytics Widgets Skill
 
-Create cohesive, visually sharp, and 100% server-validated GitHub README widgets using the Gitlytics hosted rendering engine (`https://api.gitlytics.dev`): 50 profile cards, 50 unified themes, 20 visual variants, universal shapes, and 200 verified technology logos.
+Create cohesive, visually sharp, and 100% server-validated GitHub README widgets using the Gitlytics hosted rendering engine (`https://api.gitlytics.dev`): 50 profile cards, 50 unified themes, 50 visual variants, universal shapes, and 200 verified technology logos.
 
 ## Non-Negotiable Rules
 

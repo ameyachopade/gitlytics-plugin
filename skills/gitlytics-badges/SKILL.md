@@ -11,7 +11,7 @@ description: >-
 
 # Gitlytics Badges Skill
 
-Build cohesive, theme-adapted SVG badge strips for repository READMEs using the Gitlytics hosted badge engine (`https://api.gitlytics.dev`): 200 verified tech logos, 50 unified themes, 20 visual variants, and 8 badge shapes (`rounded`, `pill`, `square`, `chamfer`, `chevron`, `ticket`, `tag`, `shield`).
+Build cohesive, theme-adapted SVG badge strips for repository READMEs using the Gitlytics hosted badge engine (`https://api.gitlytics.dev`): 200 verified tech logos, 50 unified themes, 50 visual variants, and 8 badge shapes (`rounded`, `pill`, `square`, `chamfer`, `chevron`, `ticket`, `tag`, `shield`).
 
 ## Non-Negotiable Rules
 
