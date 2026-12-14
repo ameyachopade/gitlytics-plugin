@@ -2,9 +2,11 @@
 name: gitlytics-widgets
 description: >-
   Design, validate, and assemble GitHub README banners, developer profile SVG
-  cards, tech-stack badge rows, live repo metric badges, PyPI badges, and star
-  history charts powered by Gitlytics (api.gitlytics.dev). Trigger whenever the
-  user wants to upgrade a README, decorate a GitHub profile, add tech stack
+  cards, tech-stack badge rows, live repo & ecosystem metric badges (`views`,
+  `clones`, `stars`, `used_by.svg` ecosyste.ms dependents, `openssf.svg`
+  deps.dev OpenSSF Scorecard), PyPI/npm badges, and star history charts powered
+  by Gitlytics (api.gitlytics.dev). Trigger whenever the user wants to upgrade
+  a README, decorate a GitHub profile, add tech stack or OpenSSF/Used By
   badges, generate SVG stat cards, pick dark/light GitHub themes, or embed live
   views/clones/stars charts, even if they do not explicitly mention Gitlytics.
 ---
@@ -35,7 +37,7 @@ Call `widget_embed` for single or batch widgets (pass `items=[...]` up to 30 per
 - **Profile cards (`kind="card"`)**: pass `username`, `card_type`, `theme`, `variant`, optional `shape`, and optional `dark_theme` + `light_theme` to get ready-to-paste dual-theme `<picture>` HTML.
 - **Tech badges (`kind="tech_badge"`)**: pass `slug`, `style="icon_label_value"` (or `"icon_label"`), `label`, `value`, `theme`, `variant`, optional `shape` and `href`.
 - **Static badges (`kind="static_badge"`)**: pass `label`, `message`, `theme`, `variant`, and optional `slug`, `color`, `href`.
-- **Live repo badges (`kind="live_badge"`)**: pass `owner`, `repo`, `metric` (`views`, `clones`, or `stars`), `theme`, and `variant`.
+- **Live repo & ecosystem badges (`kind="live_badge"`)**: pass `owner`, `repo`, `metric` (`views`, `clones`, `stars`, `used_by` for ecosyste.ms dependents via `used_by.svg`, or `openssf` for deps.dev OpenSSF Scorecard via `openssf.svg`), `theme`, and `variant`.
 - **PyPI badges (`kind="pypi_badge"`)**: pass `package_name`, `theme`, and `variant`.
 - **Traffic & star charts (`kind="chart"` / `kind="star_history"`)**: pass `owner`, `repo`, `metric` (for `chart`), `theme`, and `variant`.
 

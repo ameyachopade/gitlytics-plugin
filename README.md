@@ -137,9 +137,9 @@ All 10 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`, server `v2
 
 | Tool | Required Scope | Purpose |
 | :--- | :--- | :--- |
-| `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, and anomaly signals (`include=["repos", "summary", "anomalies"]`), plus optional cached AI health scores (`include_health=true`, requires `read:analysis`), with `response_format` and `limit`/`cursor` pagination. |
+| `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, and anomaly signals (`include=["repos", "summary", "anomalies"]`), optional GitHub organization filter (`org` for Org Command Center rollups), and optional cached AI health scores (`include_health=true`, requires `read:analysis`), with `response_format` and `limit`/`cursor` pagination. |
 | `repo_traffic` | `read:traffic` (`write:refresh` to sync) | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; `daily`, `weekly`, or `summary`; `response_format` + `limit`/`cursor`), or triggers an on-demand cooldown-bounded refresh (`refresh=true`, 5m cooldown). |
-| `repo_intelligence` | `read:traffic` (`read:analysis` enriches findings) | Runs the **Pre-Edit Behavioral Risk Gate** (`files=[...]` 1..50 paths + `bucket_filter="source_code"|"tests"|"docs"|"config_manifest"|"generated_vendor"|"all"` returning `risk_level`, `file_profiles`, `missing_cochange_files`, `matched_rules`, `suggested_reviewers`, `head_ci_status`, `guardrail_checks`), **period-over-period comparison** (`compare_periods=true`), traffic anomalies, 7d pre/post release impact (`include_releases`, `release_tag`), 8-check OSS readiness (`include_readiness`), and linked package telemetry (`include_packages`), with `response_format` and `limit`/`cursor`. |
+| `repo_intelligence` | `read:traffic` (`read:analysis` enriches findings) | Runs the **Pre-Edit Behavioral Risk Gate** (`files=[...]` 1..50 paths or `pr_number`, plus `bucket_filter="source_code"|"tests"|"docs"|"config_manifest"|"generated_vendor"|"all"` returning `risk_level`, `file_profiles`, `missing_cochange_files`, `matched_rules`, `suggested_reviewers`, `head_ci_status`, AST cyclic dependency & God Module signals, `guardrail_checks`), **DORA delivery metrics** (`include_dora=true`), **PR review triage & CODEOWNERS drift** (`include_pr_triage=true`), **Security/SBOM posture** (`include_security=true`), **CI Observability** (`failed_step`), **CHAOSS community health**, **Issue Context Pack** (`issue_number`), **period-over-period comparison** (`compare_periods=true`), traffic anomalies, 7d pre/post release impact (`include_releases`, `release_tag`), 8-check OSS readiness (`include_readiness`), and linked package telemetry (`include_packages`), with `response_format` and `limit`/`cursor`. |
 | `repo_health` | `read:analysis` (`write:refresh` to run) | Reads the unified **4-pillar health scorecard** (`health_score_breakdown` tailored to `solo_oss` or `team` profile modes), explicit **Measured vs AI Synthesis provenance** (`provenance.metrics="measured"`, `provenance.narrative="ai_synthesis"|"stale_ai_synthesis"|"deterministic_fallback"`), `working_agreements`, `deterministic_recommendations`, `engineering_findings`, `score_history`, and `progress_since_last` (`include_history`, `response_format`, `limit`/`cursor`), or runs a fresh audit (`refresh=true`, 6h cooldown). |
 | `manage_portfolio` | `read:traffic` or `read:analysis` (`write:portfolio` to edit/brief) | Reads (`action="get"`), updates (`action="update"`), views private visit analytics, or generates an AI recruiter brief (`action="generate_brief"`) for your live portfolio at `portfolio.gitlytics.dev/<slug>` (`response_format`). |
 
@@ -164,12 +164,18 @@ All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode 
 
 ### MCP Resources & Prompts
 
-* **Resources:**
+* **Catalog Resources:**
   * `gitlytics://catalog/widgets` - Complete JSON catalog of cards, variants, and shapes.
   * `gitlytics://catalog/themes` - Complete JSON catalog of all 50 unified themes.
   * `gitlytics://catalog/logos` - Complete JSON catalog of all verified technology SVG logos.
   * `gitlytics://catalog/logos/{category}` & `gitlytics://catalog/cards/{category}` - Category-filtered resource templates.
-* **Prompts:** `create_badge_row`, `upgrade_readme`, `audit_repo_traffic`.
+* **Authenticated Repository Resource Templates (3):**
+  * `gitlytics://repo/{owner}/{repo}/issue/{number}/context-pack` - Deterministic, token-budgeted JSON context pack for a GitHub issue (fenced prose, AST blast radius, temporal coupling, matching rules, recent PRs, CI flakes).
+  * `gitlytics://repo/{owner}/{repo}/architecture.mmd` - Deterministic Mermaid `flowchart LR` diagram of repository/monorepo modules and highlighted import cycles.
+  * `gitlytics://repo/{owner}/{repo}/agent-readiness` - Deterministic 0-100 AI-agent readiness audit (`AGENTS.md`, Copilot/Claude instructions, setup workflows, `.gitlytics.yml`, `llms.txt`, cycle/CI hygiene).
+* **Prompts:**
+  * **4 `gitlytics:*` Workflow Prompts:** `gitlytics:issue-context-pack`, `gitlytics:pr-risk-brief`, `gitlytics:release-readiness`, `gitlytics:diagnose-ci`.
+  * **Catalog & README Prompts:** `create_badge_row`, `upgrade_readme`, `audit_repo_traffic`.
 
 ---
 
@@ -177,10 +183,10 @@ All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode 
 
 | Skill | Focus |
 | :--- | :--- |
-| [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 50 visual variants, charts, and light/dark `<picture>` layouts. |
-| [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars badges, and PyPI version badges. |
-| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, period comparisons, clone-to-visitor conversion analysis, star projections, and 4-pillar AI health scorecards. |
-| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, local `gitlytics sync` cron jobs, `.gitlytics.yml` risk-gate rules, `gitlytics analyze --staged`, and safe self-hosted dashboards. |
+| [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 50 visual variants, `used_by.svg` & `openssf.svg` badges, charts, and light/dark `<picture>` layouts. |
+| [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars/`used_by.svg`/`openssf.svg` badges, and PyPI/npm version badges. |
+| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, AST cyclic dependency & God Module checks, DORA metrics, PR triage, CI Observability, CHAOSS Community Health, Security/SBOM, Org Command Center, 4 `gitlytics:*` MCP prompts, 3 repo resource templates, and 4-pillar AI health scorecards. |
+| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, reusable `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml` (`deny_new_cycles`, `forbidden_imports`), Signed Outbound Webhooks (`X-Gitlytics-Signature-256`), and safe self-hosted dashboards. |
 
 ---
 
@@ -216,14 +222,14 @@ python scripts/validate_plugin.py
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`fetch`, `sync`, `doctor`, `report`, `analyze`, `stars`, `dashboard`, `mcp`), and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
+| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`fetch`, `sync`, `doctor`, `report`, `analyze`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`), reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
 | **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official Antigravity plugin, MCP configs & 4 Vercel Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
 | **Gitlytics Portfolio** | One-stop verified recruiter portfolio across GitHub, 12 coding/AI platforms, packages & Visual PDF export | [portfolio.gitlytics.dev](https://portfolio.gitlytics.dev) |
 | **Gitlytics Web & Docs** | Official Homepage, Docs Hub & Engineering Blog | [gitlytics.dev](https://gitlytics.dev) / [docs.gitlytics.dev](https://docs.gitlytics.dev) / [blog.gitlytics.dev](https://blog.gitlytics.dev) |
-| **Gitlytics Cloud Dashboard** | Hosted Analytics Dashboard, Embed Studio & MCP OAuth Consent UI | [dashboard.gitlytics.dev](https://dashboard.gitlytics.dev) |
-| **Gitlytics Hosted API & MCP** | 50-card / 200-logo SVG engine & Streamable HTTP MCP server (`/mcp-oauth` & `/mcp`) | [api.gitlytics.dev](https://api.gitlytics.dev) |
+| **Gitlytics Cloud Dashboard** | Hosted Analytics Dashboard, Org Command Center, 30 Curated OSS Collections, Discord / Email / Signed Outbound Webhooks, Embed Studio & MCP OAuth Consent UI | [dashboard.gitlytics.dev](https://dashboard.gitlytics.dev) |
+| **Gitlytics Hosted API & MCP** | 50-card / 200-logo SVG engine, `used_by.svg` & `openssf.svg` badges, & Streamable HTTP MCP server (`/mcp-oauth` & `/mcp`) | [api.gitlytics.dev](https://api.gitlytics.dev) |
 
 ---
 

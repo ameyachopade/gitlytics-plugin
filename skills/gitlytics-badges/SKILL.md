@@ -3,10 +3,12 @@ name: gitlytics-badges
 description: >-
   Generate clean, high-contrast GitHub README tech-stack badges, brand logo
   capsules (200 verified tech icons), custom concept capsules, live GitHub
-  views/clones/stars badges, and live PyPI version badges using Gitlytics
-  (api.gitlytics.dev). Trigger whenever the user asks for README badges, tech
-  stack pills, Shields.io alternatives, PyPI version badges, license/status
-  badges, or icon rows for a repository README.
+  views/clones/stars badges, live ecosystem badges (`used_by.svg` ecosyste.ms
+  dependents & `openssf.svg` deps.dev OpenSSF Scorecard), and live PyPI/npm
+  version badges using Gitlytics (api.gitlytics.dev). Trigger whenever the user
+  asks for README badges, tech stack pills, Shields.io alternatives, PyPI/npm
+  version badges, OpenSSF Scorecard or Used By badges, license/status badges,
+  or icon rows for a repository README.
 ---
 
 # Gitlytics Badges Skill
@@ -33,7 +35,7 @@ Inspect `package.json`, `pyproject.toml`, `requirements.txt`, `Cargo.toml`, `go.
 Call `widget_embed` with `items=[...]` (up to 30), shared `defaults` (e.g. `theme`, `variant`, `shape`, `owner`, `repo`), `format="markdown"` (or `"html"` / `"picture"`), and `layout="inline_markdown"` (or `"centered_html"`):
 - **Tech stack capsule (`kind="tech_badge"`)**: `slug`, `style="icon_label_value"` (or `"icon_label"`), `label`, `value`, optional `href`.
 - **Static status / license / link badge (`kind="static_badge"`)**: `label`, `message`, optional `slug`, `color`, `href`.
-- **Live GitHub repo metric (`kind="live_badge"`)**: `owner`, `repo`, `metric` (`views`, `clones`, or `stars`), optional `color`, `hide_border`, `href`.
+- **Live GitHub repo & ecosystem metric (`kind="live_badge"`)**: `owner`, `repo`, `metric` (`views`, `clones`, `stars`, `used_by` for ecosyste.ms dependents via `/api/badge/{owner}/{repo}/used_by.svg`, or `openssf` for deps.dev OpenSSF Scorecard via `/api/badge/{owner}/{repo}/openssf.svg`), optional `color`, `hide_border`, `href`.
 - **Live PyPI / npm / skills.sh version badges**: `kind="pypi_badge"` (`package_name`), `kind="npm_badge"` (`package_name`, supports scoped `@org/pkg`), `kind="skills_badge"` (`owner`, `repo`, optional `skills_path`), optional `label`, `color`, `hide_border`, `href`.
 - **Standalone logo icon (`kind="logo"`)**: `slug`, `shape`, optional `color`, `width`.
 
