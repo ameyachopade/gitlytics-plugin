@@ -31,3 +31,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Windows PowerShell sandbox cache
+Microsoft/Windows/PowerShell/
