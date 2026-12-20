@@ -25,7 +25,7 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: 10 canonical forge-agnostic MCP tools (MCP 2025/2026 `outputSchema`, concise defaults, Pre-Edit Behavioral Risk Gate, 4-pillar health scorecard), 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: **Code Guard** Fix Packets & PR review workflows, **Security Deep Scan & Delta Scan** (91-CWE SAST + OSV.dev/Dependabot), **Triage Inbox** & Cloud AST analytics, 10 canonical forge-agnostic MCP tools (MCP 2025/2026 `outputSchema`, concise defaults, Pre-Edit Behavioral Risk Gate, 4-pillar health scorecard), 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
 
 </div>
 
@@ -186,7 +186,7 @@ All four apps implement SEP-1865 `inline`, `fullscreen`, and `pip` display mode 
 | [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 50 visual variants, `used_by.svg` & `openssf.svg` badges, charts, and light/dark `<picture>` layouts. |
 | [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars/`used_by.svg`/`openssf.svg` badges, and PyPI/npm version badges. |
 | [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, AST cyclic dependency & God Module checks, DORA metrics, PR triage, CI Observability, CHAOSS Community Health, Security/SBOM, Org Command Center, 4 `gitlytics:*` MCP prompts, 3 repo resource templates, and 4-pillar AI health scorecards. |
-| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Defeating GitHub's 14-day traffic limit via GitHub Actions, reusable `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml` (`deny_new_cycles`, `forbidden_imports`), Signed Outbound Webhooks (`X-Gitlytics-Signature-256`), and safe self-hosted dashboards. |
+| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Automated repository telemetry vaults via GitHub Actions, reusable `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml` (`deny_new_cycles`, `forbidden_imports`), Signed Outbound Webhooks (`X-Gitlytics-Signature-256`), and safe self-hosted dashboards. |
 
 ---
 
