@@ -34,3 +34,6 @@ Thumbs.db
 
 # Windows PowerShell sandbox cache
 Microsoft/Windows/PowerShell/
+
+# Local AI coding agent instructions
+AGENTS.md
