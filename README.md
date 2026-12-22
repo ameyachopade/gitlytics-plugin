@@ -25,7 +25,11 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: **Code Guard** Fix Packets & PR review workflows, **Security Deep Scan & Delta Scan** (91-CWE SAST + OSV.dev/Dependabot), **Triage Inbox** & Cloud AST analytics, 10 canonical forge-agnostic MCP tools (MCP 2025/2026 `outputSchema`, concise defaults, Pre-Edit Behavioral Risk Gate, 4-pillar health scorecard), 4 interactive MCP Apps (**Workspace**, **AI Health**, **Widget Studio**, **Portfolio Preview**), persistent repository telemetry, package conversion analytics, and 50-theme SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 10 canonical MCP tools, 4 interactive MCP Apps, persistent telemetry, and 50-theme SVG/2x PNG README widgets.
+
+<br/>
+
+**[Quick Start](#-quick-start)** · **[MCP Tools](#-exposed-mcp-tools-10-canonical-forge-agnostic-tools)** · **[MCP Apps](#-interactive-mcp-apps-sep-1865)** · **[Skills](#-included-skills-4)** · **[Structure](#-repository-structure)** · **[Ecosystem](#-the-gitlytics-ecosystem)**
 
 </div>
 
