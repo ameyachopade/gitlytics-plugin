@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ameyachopade/gitlytics",
+  "title": "Gitlytics",
+  "description": "GitHub traffic analytics, 4-pillar repo health, pre-edit risk gate, portfolios, and SVG widgets.",
+  "websiteUrl": "https://gitlytics.dev",
+  "repository": {
+    "url": "https://github.com/ameyachopade/gitlytics-plugin",
+    "source": "github"
+  },
+  "version": "1.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.gitlytics.dev/mcp-oauth"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.gitlytics.dev/mcp"
+    }
+  ]
+}
