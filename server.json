@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ameyachopade/gitlytics",
+  "name": "dev.gitlytics/gitlytics",
   "title": "Gitlytics",
   "description": "GitHub traffic analytics, 4-pillar repo health, pre-edit risk gate, portfolios, and SVG widgets.",
   "websiteUrl": "https://gitlytics.dev",
