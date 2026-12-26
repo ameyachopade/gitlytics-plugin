@@ -1,6 +1,6 @@
 # GitHub README Widget Layout Recipes
 
-Use these GitHub-compatible HTML and Markdown templates with URLs returned by `widget_embed` (or `local_build_widget_embed` / `local_build_widget_batch` in local stdio MCP mode).
+Use these GitHub-compatible HTML and Markdown templates with URLs returned by `widgets(action="embed", ...)` (or `local_widget_embed` in local stdio MCP mode).
 
 ## 1. Centered Repository Header + Badge Strip
 
@@ -9,7 +9,7 @@ Use these GitHub-compatible HTML and Markdown templates with URLs returned by `w
   <h1>Project Name</h1>
   <p>Concise one-line value proposition.</p>
   <p>
-    <!-- Replace with validated URLs from widget_embed -->
+    <!-- Replace with validated URLs from widgets(action="embed", ...) -->
     <img src="BADGE_1_URL" alt="Badge 1" />
     <img src="BADGE_2_URL" alt="Badge 2" />
     <img src="BADGE_3_URL" alt="Badge 3" />
@@ -19,7 +19,7 @@ Use these GitHub-compatible HTML and Markdown templates with URLs returned by `w
 
 ## 2. Dual Light/Dark Mode Profile Card (`<picture>`)
 
-GitHub honors `<source media="(prefers-color-scheme: dark)">` and `light` automatically. Request `dark_theme` and `light_theme` in `widget_embed` (for example `dark_theme="tokyonight"` and `light_theme="gitlytics-light"` or `dark_theme="gitlytics-dark"` and `light_theme="gitlytics-light"`):
+GitHub honors `<source media="(prefers-color-scheme: dark)">` and `light` automatically. Request `dark_theme` and `light_theme` in `widgets(action="embed", ...)` (for example `dark_theme="tokyonight"` and `light_theme="gitlytics-light"` or `dark_theme="gitlytics-dark"` and `light_theme="gitlytics-light"`):
 
 ```html
 <picture>
@@ -47,6 +47,8 @@ GitHub honors `<source media="(prefers-color-scheme: dark)">` and `light` automa
 ```
 
 ## 4. Recommended Theme & Variant Pairings
+
+Choose from 50 unified themes and 50 visual variants (25 Studio + 25 Shader):
 
 - **Warm Studio Default**: `gitlytics-dark` / `gitlytics-light` with `variant="clay"` and `shape="squircle"`.
 - **Developer Dark Classic**: `tokyonight`, `dracula`, `catppuccin-mocha`, or `nord` with `variant="bento"` or `variant="flat"`.

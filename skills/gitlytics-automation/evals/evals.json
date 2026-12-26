@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "How do I run the Gitlytics dashboard locally against my archived ./data CSV folder, and what do I need to watch out for if I expose it on my LAN?",
-      "expected_output": "Explains pip install \"gitlytics[dashboard]>=0.12.0\", safe loopback default gitlytics dashboard --data-dir ./data, and warns that --public-bind disables preloaded tokens and requires an authenticated reverse proxy or private network.",
+      "expected_output": "Explains pip install \"gitlytics[dashboard]>=0.14.0\", safe loopback default gitlytics dashboard --data-dir ./data, and warns that --public-bind disables preloaded tokens and requires an authenticated reverse proxy or private network.",
       "files": [],
       "assertions": [
         "Mentions pip install \"gitlytics[dashboard]\"",
@@ -25,12 +25,12 @@
     },
     {
       "id": 3,
-      "prompt": "Set up declarative .gitlytics.yml repo rules for src/auth/** and show how to run an offline pre-commit behavioral risk gate on staged files.",
-      "expected_output": "Creates a .gitlytics.yml rules list with id, pattern, severity, and message, and shows gitlytics analyze . --staged --bucket source_code --profile auto --json (plus local MCP analyze_local_repo / local_analyze_repo).",
+      "prompt": "Set up declarative .gitlytics.yml repo rules for src/auth/** and show how to run an offline pre-commit behavioral risk gate and repository audit on staged files.",
+      "expected_output": "Creates a .gitlytics.yml rules list with id, pattern, severity, and message, and shows gitlytics analyze . --staged --bucket source_code --profile auto --json, gitlytics audit . --days 90 --json, and local MCP tools local_repo_analyze / local_repo_audit.",
       "files": [],
       "assertions": [
         "Defines valid .gitlytics.yml rules with id, pattern, severity, and message",
-        "Uses gitlytics analyze . --staged --json with zero token requirement",
+        "Uses gitlytics analyze . --staged --json and gitlytics audit with zero token requirement",
         "Notes bucket filtering (--bucket source_code) and profile override (--profile auto|solo_oss|team)"
       ]
     }

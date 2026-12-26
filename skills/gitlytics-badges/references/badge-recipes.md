@@ -1,13 +1,14 @@
 # Gitlytics Badge Strip Recipes
 
-Use these patterns with validated embeds returned by `widget_embed` (pass `items=[...]` for 2+ badges, or single widget fields for 1 badge). In local stdio MCP mode (`gitlytics mcp`), use `local_build_widget_batch` or `local_build_widget_embed`.
+Use these patterns with validated embeds returned by `widgets(action="embed", ...)` (pass `items=[...]` for 2+ badges, or single widget fields for 1 badge). In local stdio MCP mode (`gitlytics mcp`), use `local_widget_embed`.
 
-## 0. One-Call Batch Badge Row (`widget_embed`)
+## 0. One-Call Batch Badge Row (`widgets(action="embed")`)
 
 Pass shared styling once in `defaults` and set `layout="inline_markdown"` or `layout="centered_html"` to get a ready-to-paste `combined_snippet`:
 
 ```json
 {
+  "action": "embed",
   "defaults": {
     "theme": "gitlytics-dark",
     "variant": "clay",
@@ -51,7 +52,7 @@ Group stack capsules cleanly with uniform `theme`, `variant`, and `shape`:
 
 ## 3. Common Verified Logo Slug Reminders
 
-Always confirm with `widget_catalog(section="logos", queries=[...])`:
+Always confirm with `widgets(action="catalog", section="logos", queries=[...])`:
 - Next.js -> `nextdotjs`
 - Node.js -> `nodedotjs`
 - Vue.js -> `vuedotjs`

@@ -39,12 +39,23 @@
     {
       "id": 4,
       "prompt": "Before I refactor src/auth.py and src/router.py, check the behavioral risk, missing co-change files, and any repo rules I should follow.",
-      "expected_output": "Runs the Pre-Edit Behavioral Risk Gate via repo_intelligence(files=['src/auth.py', 'src/router.py'], bucket_filter='source_code') or local analyze_local_repo / local_analyze_repo(files=[...], response_format='concise') and reports risk_level, missing_cochange_files, matched_rules, suggested_reviewers, and guardrail_checks.",
+      "expected_output": "Runs the Pre-Edit Behavioral Risk Gate via repo_intelligence(files=['src/auth.py', 'src/router.py'], bucket_filter='source_code') or local_repo_analyze(files=[...], response_format='concise') and reports risk_level, missing_cochange_files, matched_rules, suggested_reviewers, and guardrail_checks.",
       "files": [],
       "assertions": [
-        "Uses repo_intelligence(files=[...]) or local analyze_local_repo / gitlytics analyze --files",
+        "Uses repo_intelligence(files=[...]) or local_repo_analyze / gitlytics analyze --files",
         "Surfaces risk_level, missing_cochange_files, matched_rules, and guardrail_checks",
         "Defaults to concise response format and source_code bucket filtering"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Show me the security overview and PR walkthrough for PR #42 on my connected repo, plus check if any repo in my workspace depends on a vulnerable package version.",
+      "expected_output": "Uses repo_security(action='overview') and repo_security(action='supply_chain_impact', package=..., version=...) with read:security scope, and repo_guard(action='pr_walkthrough', pr_number=42) or repo_guard(action='pre_merge_checks', pr_number=42) with read:guard scope.",
+      "files": [],
+      "assertions": [
+        "Uses canonical repo_security and repo_guard tools",
+        "Respects read:security and read:guard least-privilege scopes",
+        "Does not trigger mutating actions without explicit user request"
       ]
     }
   ]

@@ -3,7 +3,7 @@
   "name": "gitlytics",
   "displayName": "Gitlytics",
   "version": "1.3.0",
-  "description": "Git Intelligence for Teams & AI Agents: 10 canonical forge-agnostic MCP tools with strict outputSchema, concise defaults, Pre-Edit Behavioral Risk Gate, 4-pillar AI Health, 4 interactive MCP Apps, persistent telemetry, package analytics, and 50-theme SVG/2x PNG README widgets.",
+  "description": "Git Intelligence for Teams & AI Agents: 12 Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 4 interactive MCP Apps, Pre-Edit Behavioral Risk Gate, 4-pillar AI Health, security and PR guard reviews, triage inbox, package analytics, and 50-card / 50-theme / 50-variant SVG & 2x PNG README widgets.",
   "logo": "assets/logo.png",
   "author": {
     "name": "Gitlytics",
