@@ -24,7 +24,7 @@ python scripts/validate_plugin.py
 
 This verifies:
 - `plugin.json` conforms strictly to the Antigravity plugin schema and uses plain-English descriptions.
-- All JSON files (`plugin.json`, `server.json`, `mcp_config.json`, `mcp_config.local.json`, and `evals/evals.json`) are valid and properly namespaced.
+- All JSON files (`plugin.json`, `server.json`, `opencode.json`, `mcp_config.json`, `mcp_config.local.json`, `.mcp.json`, `.claude-plugin/*.json`, `.codex-plugin/plugin.json`, and `evals/evals.json`) are valid, version-aligned, and properly namespaced.
 - `README.md` preserves its managed ecosystem badge block and documents all 12 canonical Cloud tools, 5 Cloud toolsets, and 10 uniform `local_*` tools.
 - Every `skills/<name>/SKILL.md` has valid YAML frontmatter matching its directory name, stays under 500 lines, has valid relative `references/` links, and includes `evals/evals.json`.
 - `rules/AGENTS.md` has no YAML frontmatter.

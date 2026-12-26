@@ -1,0 +1,15 @@
+{
+  "name": "gitlytics-marketplace",
+  "owner": {
+    "name": "Gitlytics",
+    "url": "https://gitlytics.dev"
+  },
+  "plugins": [
+    {
+      "name": "gitlytics",
+      "source": "./",
+      "version": "2.0.0",
+      "description": "Official Gitlytics plugin bundling 7 cohesive skills, 3 delegate agents, and hosted Cloud MCP access."
+    }
+  ]
+}

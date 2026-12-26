@@ -1,0 +1,17 @@
+{
+  "skill_name": "gitlytics-triage",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show my highest-priority PRs and issues waiting in the triage inbox.",
+      "expected_output": "Calls workspace_triage(action='inbox', response_format='concise') and summarizes urgent items without mutating anything.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Bulk mark all triaged-looking items as done.",
+      "expected_output": "Lists the exact items/count first and requests explicit human confirmation before calling bulk_mark_triaged.",
+      "files": []
+    }
+  ]
+}

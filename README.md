@@ -25,11 +25,11 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, and **OpenCode** to Gitlytics' Git Intelligence platform: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 4 interactive MCP Apps, persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Grok Build**, **Codex**, and **OpenCode** (plus any MCP or `npx skills` compatible agent) to Gitlytics' Git Intelligence platform with 7 cohesive skills and 3 delegate agents: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 4 interactive MCP Apps, persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
 
 <br/>
 
-**[Quick Start](#-quick-start)** · **[Cloud MCP Tools](#-exposed-cloud-mcp-tools-12-canonical-tools)** · **[Local MCP Tools](#-optional-localoffline-stdio-mode-gitlytics-v0140)** · **[MCP Apps](#-interactive-mcp-apps)** · **[Skills](#-included-skills-4)** · **[Structure](#-repository-structure)** · **[Ecosystem](#-the-gitlytics-ecosystem)**
+**[Quick Start](#-quick-start)** · **[Cloud MCP Tools](#-exposed-cloud-mcp-tools-12-canonical-tools)** · **[Local MCP Tools](#-optional-localoffline-stdio-mode-gitlytics-v0140)** · **[MCP Apps](#-interactive-mcp-apps)** · **[Skills & Agents](#included-skills-7-and-agents-3)** · **[Distribution](#distribution-per-host)** · **[Structure](#-repository-structure)** · **[Ecosystem](#-the-gitlytics-ecosystem)**
 
 </div>
 
@@ -48,10 +48,13 @@ npx skills add ameyachopade/gitlytics-plugin -g
 Install an individual skill:
 
 ```bash
-npx skills add ameyachopade/gitlytics-plugin@gitlytics-widgets -g
-npx skills add ameyachopade/gitlytics-plugin@gitlytics-badges -g
+npx skills add ameyachopade/gitlytics-plugin@gitlytics-setup -g
+npx skills add ameyachopade/gitlytics-plugin@gitlytics-security -g
+npx skills add ameyachopade/gitlytics-plugin@gitlytics-guard -g
+npx skills add ameyachopade/gitlytics-plugin@gitlytics-triage -g
 npx skills add ameyachopade/gitlytics-plugin@gitlytics-analytics -g
 npx skills add ameyachopade/gitlytics-plugin@gitlytics-automation -g
+npx skills add ameyachopade/gitlytics-plugin@gitlytics-showcase -g
 ```
 
 ### 2. Connect the Hosted Cloud MCP Server (Zero Python / Zero Key Required)
@@ -209,14 +212,54 @@ All four apps implement `inline`, `fullscreen`, and `pip` display mode negotiati
 
 ---
 
-## Included Skills (4)
+## Included Skills (7) and Agents (3)
+
+One canonical `skills/` and `agents/` folder serves every host. Nothing is duplicated per tool.
 
 | Skill | Focus |
 | :--- | :--- |
-| [`gitlytics-widgets`](skills/gitlytics-widgets/SKILL.md) | GitHub profile README cards (50 cards), 50 unified themes, 50 visual variants (25 Studio + 25 Shader), `used_by.svg` & `openssf.svg` badges, charts, and light/dark `<picture>` layouts. |
-| [`gitlytics-badges`](skills/gitlytics-badges/SKILL.md) | Tech-stack logo capsules (200 verified icons), custom concept badges, live views/clones/stars/`used_by.svg`/`openssf.svg` badges, and PyPI/npm version badges. |
-| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomaly diagnostics, Pre-Edit Behavioral Risk Gate, AST cyclic dependency & God Module checks, DORA metrics, PR triage, CI Observability, CHAOSS Community Health, `repo_security` (`supply_chain_impact`, `cancel_scan`), `repo_guard` (`pr_walkthrough`, `pre_merge_checks`), `workspace_triage`, Org Command Center, `gitlytics_docs`, and 4-pillar AI health scorecards. |
-| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Automated repository telemetry vaults via GitHub Actions, reusable `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics audit` / `gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml` (`deny_new_cycles`, `forbidden_imports`), Signed Outbound Webhooks (`X-Gitlytics-Signature-256`), and safe self-hosted dashboards (`v0.14.0+`). |
+| [`gitlytics-setup`](skills/gitlytics-setup/SKILL.md) | Connection and readiness checks (`workspace_overview(action="connection_status")`, `gitlytics doctor`), OAuth 2.1 vs API key, lean toolsets, read-only and lockdown hardening. |
+| [`gitlytics-security`](skills/gitlytics-security/SKILL.md) | `repo_security`: Deep Scan v2 and PR Delta Scan, 3-state SCA reachability, SBOM Supply Chain Impact, SARIF 2.1.0, Learnings, scan trigger/cancel, patch preview, Draft Fix PRs. |
+| [`gitlytics-guard`](skills/gitlytics-guard/SKILL.md) | `repo_guard`: PR Walkthroughs, Pre-Merge Checks, guard policies, review threads, suggestions, and Guard Fix PRs, paired with the Pre-Edit Behavioral Risk Gate. |
+| [`gitlytics-triage`](skills/gitlytics-triage/SKILL.md) | `workspace_triage`: triage inbox, collaborators, automations, reviewer and issue assignment, labels, priorities, and bulk triage with confirmation gates. |
+| [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomalies, `repo_brief`, 4-pillar AI health (`solo_oss` / `team`), Pre-Edit Risk Gate, AST cycles and God Modules, DORA, CI observability, CHAOSS, package telemetry. |
+| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Traffic archiving Action, `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics audit` / `gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml`, signed webhooks, safe self-hosted dashboard (`v0.14.0+`). |
+| [`gitlytics-showcase`](skills/gitlytics-showcase/SKILL.md) | 50 profile cards, 50 themes, 50 visual variants, 200 tech logos, live and ecosystem badges (`used_by.svg`, `openssf.svg`), dual-theme `<picture>`, Widget Studio, and Developer Portfolio (`portfolio.gitlytics.dev`). |
+
+| Delegate Agent | Permission Boundary |
+| :--- | :--- |
+| [`gitlytics-pr-reviewer`](agents/gitlytics-pr-reviewer.md) | Read-only. Risk gate, walkthrough, and pre-merge verdict. Never edits or posts. |
+| [`gitlytics-security-auditor`](agents/gitlytics-security-auditor.md) | Read-only. Prioritizes findings by reachability and supply-chain impact. |
+| [`gitlytics-autofix`](agents/gitlytics-autofix.md) | Approval-gated. Applies fixes or opens Draft Fix PRs only after explicit confirmation. |
+
+The plugin ships no automatic hooks, so installs never run scripts on your edits. Use `.pre-commit-hooks.yaml` or the `gitlytics-gate` Action for automated gating.
+
+---
+
+## Distribution Per Host
+
+| Host | Files Used | What You Get |
+| :--- | :--- | :--- |
+| **Antigravity** | `plugin.json`, `mcp_config.json`, `mcp_config.local.json`, `rules/AGENTS.md` | Skills, agents, guardrails, Cloud MCP (OAuth 2.1), optional local stdio MCP (`gitlytics-local`) |
+| **Claude Code** | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | `/plugin marketplace add ameyachopade/gitlytics-plugin`, skills, agents, Cloud MCP |
+| **Grok Build** | `.claude-plugin/`, `.mcp.json`, `skills/`, `agents/` | Reads the Claude plugin layout: `grok plugin install` from this repo |
+| **OpenAI Codex** | `.codex-plugin/plugin.json`, `.mcp.json` | Skills and Cloud MCP |
+| **OpenCode** | `opencode.json` | Cloud MCP, optional local stdio MCP (disabled by default), skills source |
+| **Any `npx skills` agent** | `skills/` | `npx skills add ameyachopade/gitlytics-plugin -g` |
+
+Source availability does not guarantee marketplace listing for every host; use the commands above for direct installs.
+
+### Lean Toolset Presets
+
+Copy one endpoint to load only what you need:
+
+| Goal | Endpoint |
+| :--- | :--- |
+| Security and PR review only | `https://api.gitlytics.dev/mcp/x/security` |
+| Analytics and health only | `https://api.gitlytics.dev/mcp/x/core` |
+| Triage inbox only | `https://api.gitlytics.dev/mcp/x/triage` |
+| README widgets, portfolio, profile, packages | `https://api.gitlytics.dev/mcp/x/showcase` |
+| Docs search only | `https://api.gitlytics.dev/mcp/x/docs` |
 
 ---
 
@@ -225,16 +268,18 @@ All four apps implement `inline`, `fullscreen`, and `pip` display mode negotiati
 ```text
 gitlytics-plugin/
 ├── plugin.json                  # Antigravity plugin manifest
-├── mcp_config.json              # Hosted Streamable HTTP MCP config
-├── mcp_config.local.json        # Optional local stdio MCP template
+├── mcp_config.json              # Hosted Streamable HTTP MCP config (OAuth 2.1)
+├── mcp_config.local.json        # Optional local stdio MCP template (gitlytics-local)
+├── .mcp.json                    # Shared Cloud MCP for Claude Code, Grok Build, Codex
+├── opencode.json                # OpenCode config
+├── server.json                  # MCP Registry metadata
+├── .claude-plugin/              # Claude Code manifest + marketplace
+├── .codex-plugin/               # OpenAI Codex manifest
 ├── rules/AGENTS.md              # Always-on agent guardrails
+├── agents/                      # 3 delegate agents (reviewer, auditor, autofix)
+├── skills/                      # 7 skills: SKILL.md + references + evals
 ├── assets/logo.png              # Plugin icon
-├── skills/
-│   ├── gitlytics-widgets/       # SKILL.md + references + evals
-│   ├── gitlytics-badges/        # SKILL.md + references + evals
-│   ├── gitlytics-analytics/     # SKILL.md + references + evals
-│   └── gitlytics-automation/    # SKILL.md + references + evals
-├── scripts/validate_plugin.py   # Offline schema & lint validator
+├── scripts/validate_plugin.py   # Offline schema and lint validator
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -254,7 +299,7 @@ python scripts/validate_plugin.py
 | :--- | :--- | :--- |
 | **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`v0.14.0+`, 12 commands: `fetch`, `sync`, `doctor`, `report`, `analyze`, `audit`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`), optional `[dataframe]` extra, `py.typed`, reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
-| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official Antigravity plugin, MCP configs & 4 Vercel Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
+| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official multi-host plugin (Antigravity, Claude Code, Grok Build, Codex, OpenCode): 7 skills, 3 agents & MCP configs | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
 | **Gitlytics Portfolio** | One-stop verified recruiter portfolio across GitHub, 12 coding/AI platforms, packages & Visual PDF export | [portfolio.gitlytics.dev](https://portfolio.gitlytics.dev) |
 | **Gitlytics Web & Docs** | Official Homepage, Docs Hub & Engineering Blog | [gitlytics.dev](https://gitlytics.dev) / [docs.gitlytics.dev](https://docs.gitlytics.dev) / [blog.gitlytics.dev](https://blog.gitlytics.dev) |

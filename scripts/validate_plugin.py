@@ -33,10 +33,26 @@ ALLOWED_PUBLIC_REPOS = {
     "gitlytics-plugin",
     "gitlytics-github-traffic-automation",
 }
-ALLOWED_GITLYTICS_TOKENS = {
+EXPECTED_SKILLS = (
+    "gitlytics-setup",
+    "gitlytics-security",
+    "gitlytics-guard",
+    "gitlytics-triage",
     "gitlytics-analytics",
     "gitlytics-automation",
-    "gitlytics-badges",
+    "gitlytics-showcase",
+)
+EXPECTED_AGENTS = (
+    "gitlytics-pr-reviewer",
+    "gitlytics-security-auditor",
+    "gitlytics-autofix",
+)
+RETIRED_SKILL_NAMES = ("gitlytics-" + "widgets", "gitlytics-" + "badges")
+ALLOWED_GITLYTICS_TOKENS = {
+    *EXPECTED_SKILLS,
+    *EXPECTED_AGENTS,
+    "gitlytics-local",
+    "gitlytics-marketplace",
     "gitlytics-dark",
     "gitlytics-ecosystem",
     "gitlytics-gate",
@@ -48,7 +64,6 @@ ALLOWED_GITLYTICS_TOKENS = {
     "gitlytics-signature-256",
     "gitlytics-traffic",
     "gitlytics-v0140",
-    "gitlytics-widgets",
 }
 REPO_REF_RE = re.compile(
     r"(?:github\.com/[a-zA-Z0-9_.-]+/|ameyachopade/)(gitlytics(?:-[a-z0-9-]+)?)",
@@ -166,8 +181,8 @@ def validate() -> list[str]:
         if logo_path.suffix.lower() not in ALLOWED_LOGO_SUFFIXES:
             _fail(errors, f"Unsupported logo extension: {logo_path.suffix}")
 
-    # 2. Validate mcp_config.json and mcp_config.local.json
-    for cfg_name in ("mcp_config.json", "mcp_config.local.json"):
+    # 2. Validate MCP configs shared by Antigravity, Claude Code, Grok Build, and Codex
+    for cfg_name in ("mcp_config.json", "mcp_config.local.json", ".mcp.json"):
         cfg_path = PLUGIN_ROOT / cfg_name
         if not cfg_path.exists():
             _fail(errors, f"Missing {cfg_name}")
@@ -178,10 +193,62 @@ def validate() -> list[str]:
             _fail(errors, f"{cfg_name} must define a non-empty mcpServers map")
             continue
         for srv_name, srv_cfg in servers.items():
-            if srv_name != "mcp" and not srv_name.startswith("gitlytics"):
-                _fail(errors, f"{cfg_name} server '{srv_name}' must be 'mcp' or prefixed with 'gitlytics'")
+            if not srv_name.startswith("gitlytics"):
+                _fail(errors, f"{cfg_name} server '{srv_name}' must be prefixed with 'gitlytics'")
             if not isinstance(srv_cfg, dict) or ("url" not in srv_cfg and "command" not in srv_cfg):
                 _fail(errors, f"{cfg_name} server '{srv_name}' must specify 'url' or 'command'")
+
+    # 2b. Validate multi-host manifests and version alignment
+    plugin_version = str(plugin_data.get("version", ""))
+    for rel_manifest in (
+        "server.json",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+    ):
+        manifest_path = PLUGIN_ROOT / rel_manifest
+        if not manifest_path.exists():
+            _fail(errors, f"Missing {rel_manifest}")
+            continue
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if rel_manifest.endswith("marketplace.json"):
+            versions = {str(p.get("version", "")) for p in manifest.get("plugins", [])}
+            if versions != {plugin_version}:
+                _fail(errors, f"{rel_manifest} plugin versions {sorted(versions)} must equal {plugin_version}")
+        elif str(manifest.get("version", "")) != plugin_version:
+            _fail(errors, f"{rel_manifest} version must equal plugin.json version {plugin_version}")
+    for rel_manifest in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        manifest_path = PLUGIN_ROOT / rel_manifest
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for key in ("skills", "mcpServers", "agents"):
+                target = manifest.get(key)
+                if isinstance(target, str):
+                    if not target.startswith("./") or ".." in target:
+                        _fail(errors, f"{rel_manifest} {key} path must start with ./ and stay inside the plugin")
+                    elif not (PLUGIN_ROOT / target).exists():
+                        _fail(errors, f"{rel_manifest} {key} target does not exist: {target}")
+    opencode_path = PLUGIN_ROOT / "opencode.json"
+    if not opencode_path.exists():
+        _fail(errors, "Missing opencode.json")
+    else:
+        opencode = json.loads(opencode_path.read_text(encoding="utf-8"))
+        oc_servers = opencode.get("mcp", {}).get("servers", {})
+        if "gitlytics" not in oc_servers:
+            _fail(errors, "opencode.json must define mcp.servers.gitlytics")
+
+    # 2c. Validate delegate agents
+    agents_dir = PLUGIN_ROOT / "agents"
+    for agent_name in EXPECTED_AGENTS:
+        agent_path = agents_dir / f"{agent_name}.md"
+        if not agent_path.exists():
+            _fail(errors, f"Missing agents/{agent_name}.md")
+            continue
+        afm = _parse_frontmatter(agent_path.read_text(encoding="utf-8"))
+        if afm.get("name") != agent_name:
+            _fail(errors, f"{agent_path} frontmatter name must be {agent_name!r}")
+        if not afm.get("description"):
+            _fail(errors, f"{agent_path} frontmatter is missing description")
 
     # 3. Validate rules/AGENTS.md (no YAML frontmatter)
     rules_path = PLUGIN_ROOT / "rules" / "AGENTS.md"
@@ -200,6 +267,11 @@ def validate() -> list[str]:
         skill_dirs = [p for p in sorted(skills_dir.iterdir()) if p.is_dir()]
         if not skill_dirs:
             _fail(errors, "skills/ contains no skill subdirectories")
+        found_skills = {p.name for p in skill_dirs}
+        for missing in sorted(set(EXPECTED_SKILLS) - found_skills):
+            _fail(errors, f"Missing expected skill folder skills/{missing}")
+        for retired in sorted(found_skills & set(RETIRED_SKILL_NAMES)):
+            _fail(errors, f"Retired skill folder must be removed: skills/{retired}")
         for sdir in skill_dirs:
             skill_md = sdir / "SKILL.md"
             if not skill_md.exists():

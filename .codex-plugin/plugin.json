@@ -1,0 +1,7 @@
+{
+  "name": "gitlytics",
+  "version": "2.0.0",
+  "description": "Git Intelligence for Teams & AI Agents: 7 cohesive skills, 12 Cloud MCP tools across 5 toolsets, Security Deep Scan, Code Guard, Triage Inbox, Portfolios, and SVG/2x PNG README widgets.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

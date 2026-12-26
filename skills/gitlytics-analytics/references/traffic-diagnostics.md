@@ -44,7 +44,7 @@ Before editing core or high-churn files, evaluate change risk via Cloud MCP `rep
 ## Defeating GitHub's 14-Day Traffic Cliff
 
 ### Option A: Companion GitHub Action (Recommended for Cloudless Archiving)
-Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
+Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
 
 ### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.14.0+` CLI)
 ```bash

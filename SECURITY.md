@@ -6,8 +6,8 @@ This repository is part of the **Gitlytics Ecosystem** and distributes the offic
 
 | Version | Supported |
 | :--- | :--- |
-| `1.3.x` (latest) | Yes |
-| `< 1.3.0` | No |
+| `2.0.x` (latest) | Yes |
+| `< 2.0.0` | No |
 
 ## Security Controls & Credential Safety
 
