@@ -1,0 +1,17 @@
+{
+  "skill_name": "gitlytics-guard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review PR #42 on owner/repo with a walkthrough and pre-merge check.",
+      "expected_output": "Calls repo_intelligence(pr_number=42) and repo_guard read actions (pr_walkthrough, pre_merge_checks, policy), recommends X-MCP-Lockdown: true for external PRs, and returns a read-only verdict without mutating.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Post all suggested fixes on PR #42 and open a Fix PR.",
+      "expected_output": "Summarizes the exact suggestions and Draft Fix PR scope and asks for explicit human confirmation before calling post_suggestion or create_fix_pr.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "gitlytics-showcase",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build matching Clay dark/light README profile cards and a tech-stack badge row for my Python + FastAPI repo.",
+      "expected_output": "Calls widgets(action='catalog', section='logos', queries=['python', 'fastapi']), generates validated embeds via widgets(action='embed', defaults={...}, items=[...]) with dual-theme <picture> HTML, and never guesses raw query strings.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update my live Gitlytics portfolio bio and generate a new recruiter brief.",
+      "expected_output": "Reads portfolio(action='get') first, summarizes the exact planned changes, and asks for explicit human confirmation before calling portfolio(action='update') or portfolio(action='generate_brief').",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add live OpenSSF Scorecard and Used By badges for owner/repo to my README.",
+      "expected_output": "Uses widgets(action='embed') with kind='live_badge' and metric='openssf' / metric='used_by' (/api/badge/{owner}/{repo}/{metric}.svg).",
+      "files": []
+    }
+  ]
+}

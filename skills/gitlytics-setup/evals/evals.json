@@ -1,0 +1,17 @@
+{
+  "skill_name": "gitlytics-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up Gitlytics and check if my Cloud MCP connection and local CLI are ready.",
+      "expected_output": "Calls workspace_overview(action='connection_status'), recommends gitlytics doctor for local CLI v0.14.0+, notes Cloud and local logins are separate, and never asks for a PAT in chat.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I only want security and PR review tools loaded in my coding agent to save tokens.",
+      "expected_output": "Recommends https://api.gitlytics.dev/mcp/x/security (or X-MCP-Toolsets: security), plus X-MCP-Readonly: true and X-MCP-Lockdown: true for untrusted PRs.",
+      "files": []
+    }
+  ]
+}

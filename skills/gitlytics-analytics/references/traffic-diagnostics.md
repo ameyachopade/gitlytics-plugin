@@ -17,7 +17,7 @@
 
 ## Pre-Edit Behavioral Risk Gate (`repo_intelligence(files=[...])` & `gitlytics analyze`)
 
-Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` or offline via `gitlytics v0.12.0` (`analyze_local_repo` / `local_analyze_repo(files=[...], response_format="concise")` or `gitlytics analyze --files ... --staged --json`):
+Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` or offline via `gitlytics v0.14.0+` (`local_repo_analyze(files=[...], response_format="concise")`, `local_gate_check`, `local_repo_audit`, or `gitlytics analyze --files ... --staged --json` / `gitlytics audit . --days 90 --json`):
 
 - **`risk_level` (`low` / `medium` / `high`)**: Aggregated from hotspot rank, 14-day rework rate, inactive primary author (knowledge loss), missing temporal co-change partners, matched `.gitlytics.yml` rules, and failing `head_ci_status`.
 - **`missing_cochange_files`**: Files historically edited alongside the target files (`coupling_ratio`, `shared_commits`) that are not yet in the planned change set.
@@ -29,30 +29,32 @@ Before editing core or high-churn files, evaluate change risk via Cloud MCP `rep
 
 `repo_health` returns a transparent 4-pillar `health_score_breakdown` tailored to the repository's `profile_mode`:
 
-- **`solo_oss` mode**: CI Health (30%), Code Stability (25%), OSS Readiness (25%), Activity & Releases (20%). Bus factor is surfaced only as an informational badge (never a scored penalty).
-- **`team` mode**: PR Flow & Review (30%), CI Health (25%), Bus Factor & Knowledge (25%), Code Stability (20%).
+- **`solo_oss` mode**: CI Reliability (30%), Code Stability (25%), OSS Readiness (25%), Activity & Releases (20%). Bus factor is surfaced only as an informational badge (never a scored penalty).
+- **`team` mode**: PR Flow & Review (30%), CI Reliability (25%), Bus Factor & Knowledge (25%), Code Stability (20%).
 - **Score labels**: `Excellent` (>= 80), `Good` (>= 65), `Fair` (>= 45), `Needs Attention` (< 45), or `Insufficient Data` (< 2 observed pillars).
 - **Provenance (`provenance`)**: Always distinguish `Measured` signals (`provenance.metrics="measured"`, `health_score_breakdown`, `working_agreements`, `deterministic_recommendations`) from `AI Synthesis` (`provenance.narrative="ai_synthesis"`, `"stale_ai_synthesis"`, or `"deterministic_fallback"`).
 - **Working Agreements (`working_agreements`)**: Threshold checks tailored to `solo_oss` (CI >= 90%, 14d rework <= 25%, OSS readiness >= 75%, active commit cadence <= 30d) or `team` (CI >= 90%, PR review coverage >= 80%, median merge <= 48h, bus factor >= 2, 14d rework <= 20%).
 
-## MCP Request Security Policy Headers
+## MCP Toolsets & Request Security Policy Headers
 
-- **`X-MCP-Readonly: true`**: Blocks `manage_portfolio(action="update"|"generate_brief")`, `repo_traffic(refresh=true)`, and `repo_health(refresh=true)` with `code="readonly_mode"`.
+- **5 Composable Cloud Toolsets (`X-MCP-Toolsets` or `/mcp/x/{toolset}`):** `core`, `security`, `triage`, `showcase`, `docs`.
+- **`X-MCP-Readonly: true`**: Blocks write and live-refresh operations across `portfolio`, `repo_traffic(refresh=true)`, `repo_health(refresh=true)`, `repo_security`, `repo_guard`, and `workspace_triage` with `code="readonly_mode"`.
 - **`X-MCP-Lockdown: true`**: Prompt-injection defense for auditing untrusted repositories; redacts free-text prose (bios, commit/PR bodies, release notes, AI narratives) while preserving measured metrics and setting `meta.lockdown_applied: true`.
 
 ## Defeating GitHub's 14-Day Traffic Cliff
 
 ### Option A: Companion GitHub Action (Recommended for Cloudless Archiving)
-Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
+Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
 
-### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.12.0+` CLI)
+### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.14.0+` CLI)
 ```bash
 export GITLYTICS_TOKEN="your_token_in_env_only"
 gitlytics sync --data-dir "./data" --public-only --schedule-cron "0 23 * * *"
 
-# Pure-Git offline risk gate & 4-pillar analysis (zero token required)
+# Pure-Git offline risk gate, audit & 4-pillar analysis (zero token required)
 gitlytics analyze . --staged --bucket source_code --profile auto --json
+gitlytics audit . --days 90 --json
 ```
 
 ### Option C: Gitlytics Cloud Automatic Nightly Sync
-Connect repositories at `https://dashboard.gitlytics.dev` for automatic nightly archiving and instant MCP access via `repo_traffic`, `repo_intelligence`, and `repo_health`.
+Connect repositories at `https://dashboard.gitlytics.dev` for automatic nightly archiving and instant MCP access via `repo_traffic`, `repo_intelligence`, `repo_health`, `repo_security`, `repo_guard`, and `workspace_triage`.

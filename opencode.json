@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://github.com/ameyachopade/gitlytics-plugin"
+  ],
+  "mcp": {
+    "servers": {
+      "gitlytics": {
+        "type": "remote",
+        "url": "https://api.gitlytics.dev/mcp-oauth"
+      },
+      "gitlytics-local": {
+        "type": "local",
+        "command": ["python", "-m", "gitlytics", "mcp", "--data-dir", "./data"],
+        "disabled": true
+      }
+    }
+  }
+}

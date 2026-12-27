@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "mcp": {
+    "gitlytics-local": {
       "command": "python",
       "args": ["-m", "gitlytics", "mcp", "--data-dir", "${PLUGIN_DATA}/vault"]
     }

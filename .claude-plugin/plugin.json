@@ -1,0 +1,29 @@
+{
+  "name": "gitlytics",
+  "version": "2.0.0",
+  "description": "Git Intelligence for Teams & AI Agents: 7 cohesive skills, 3 delegate agents, 12 Cloud MCP tools across 5 composable toolsets, Security Deep Scan, Code Guard, Triage Inbox, Portfolios, and SVG/2x PNG README widgets.",
+  "author": {
+    "name": "Gitlytics",
+    "url": "https://gitlytics.dev"
+  },
+  "homepage": "https://docs.gitlytics.dev/docs/mcp",
+  "repository": "https://github.com/ameyachopade/gitlytics-plugin",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "mcpServers": "./.mcp.json",
+  "keywords": [
+    "gitlytics",
+    "git-intelligence",
+    "security",
+    "code-guard",
+    "pr-review",
+    "sbom",
+    "triage",
+    "analytics",
+    "portfolio",
+    "mcp",
+    "svg-badges",
+    "readme-widgets"
+  ]
+}
