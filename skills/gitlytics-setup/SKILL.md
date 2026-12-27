@@ -28,10 +28,12 @@ Call `workspace_overview(action="connection_status")` to verify authentication, 
 - If `401` / `auth_required`: confirm public tools work immediately and guide the user to sign in via OAuth 2.1 (or switch to `https://api.gitlytics.dev/mcp` for zero-login public mode).
 - If looking up CLI/MCP/config documentation without logging in, call `gitlytics_docs(query=...)`.
 
-### Step 2: Check Local CLI Readiness (Optional)
-For local CSV vaults or offline pure-Git risk gates:
+### Step 2: Check Local CLI Readiness & Auto-Configure Agents (Optional)
+For local CSV vaults, offline pure-Git risk gates, or automatic MCP config writing across Antigravity, Claude Code, Codex, Cursor, and OpenCode:
 ```bash
-pip install "gitlytics>=0.14.0"   # or: npm install -g @gitlytics/cli
+npx -y @gitlytics/cli setup     # zero-install (or: pipx run gitlytics setup / uvx gitlytics setup)
+pip install "gitlytics>=0.14.0" # or: npm install -g @gitlytics/cli
+gitlytics setup                 # interactive agent picker (supports --yes, --target, --toolset, --dry-run, --print-config, --uninstall)
 gitlytics doctor
 ```
 Add `[dataframe]` (`pip install "gitlytics[dataframe]>=0.14.0"`) only if pandas/numpy dataframe helpers are needed.

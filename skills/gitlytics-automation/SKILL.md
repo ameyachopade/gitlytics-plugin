@@ -15,7 +15,7 @@ user-invocable: true
 
 # Gitlytics Automation & Archiving Skill
 
-Automate indefinite GitHub traffic archiving, declarative `.gitlytics.yml` risk gating (`gitlytics v0.14.0+`, 12 commands), and safe local/self-hosted deployments without leaking secrets.
+Automate indefinite GitHub traffic archiving, declarative `.gitlytics.yml` risk gating (`gitlytics v0.14.0+`, 13 commands), and safe local/self-hosted deployments without leaking secrets.
 
 ## Security Rules
 

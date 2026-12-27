@@ -297,7 +297,7 @@ python scripts/validate_plugin.py
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`v0.14.0+`, 12 commands: `fetch`, `sync`, `doctor`, `report`, `analyze`, `audit`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`), optional `[dataframe]` extra, `py.typed`, reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
+| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`v0.14.0+`, 13 commands: `fetch`, `sync`, `doctor`, `report`, `analyze`, `audit`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`, `setup`), optional `[dataframe]` extra, `py.typed`, reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
 | **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official multi-host plugin (Antigravity, Claude Code, Grok Build, Codex, OpenCode): 7 skills, 3 agents & MCP configs | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
