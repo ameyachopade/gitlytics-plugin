@@ -1,15 +1,9 @@
 ---
 name: gitlytics-automation
 description: >-
-  Set up automated GitHub traffic archiving, the reusable `gitlytics-gate` PR
-  Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics audit` / `gate` /
-  `release-check` / zero-secret OIDC `coverage upload`, local CLI CSV vault
-  syncs (`gitlytics sync`), `.gitlytics.yml` guardrails (`deny_new_cycles`,
-  `forbidden_imports`), Signed Outbound Webhooks (`X-Gitlytics-Signature-256`),
-  and safe self-hosted `gitlytics dashboard` deployments. Trigger whenever the
-  user wants to back up GitHub traffic automatically, add CI risk gates or
-  pre-commit hooks, configure `.gitlytics.yml`, schedule cron syncs, or
-  self-host the local dashboard.
+  Set up GitHub traffic archiving, CI PR risk gates, `.gitlytics.yml`
+  guardrails, pre-commit hooks, OIDC coverage uploads, webhooks, and local
+  dashboards. Trigger for traffic backups, CI gates, or self-hosted setups.
 user-invocable: true
 ---
 

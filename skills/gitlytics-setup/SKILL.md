@@ -1,12 +1,9 @@
 ---
 name: gitlytics-setup
 description: >-
-  Set up and verify Gitlytics across Cloud MCP, local stdio MCP, and the
-  Python/Node CLIs. Check Cloud OAuth 2.1 / API key connection status, local
-  CLI readiness (`gitlytics doctor`), composable Cloud toolsets
-  (`/mcp/x/{toolset}`), local `--toolsets`, and read-only/lockdown hardening.
-  Trigger whenever the user asks to set up Gitlytics, connect MCP, check their
-  Gitlytics connection or org, pick a toolset, or troubleshoot auth errors.
+  Set up and verify Gitlytics Cloud MCP, local stdio MCP, and Python/Node CLIs
+  (`gitlytics doctor`, toolsets, read-only/lockdown mode). Trigger for Gitlytics
+  setup, MCP connection checks, or auth troubleshooting.
 user-invocable: true
 ---
 

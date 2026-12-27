@@ -1,14 +1,9 @@
 ---
 name: gitlytics-security
 description: >-
-  Audit repository security using Gitlytics Cloud Deep Scan v2 and PR Delta
-  Scan via `repo_security` (63 SAST rules across 19 categories / 22 CWEs,
-  7-language Tree-sitter AST + 1-hop taint, 3-state SCA reachability, org-wide
-  SBOM Supply Chain Impact, SARIF 2.1.0 exports, Security Learnings, scan
-  trigger/cancel, deterministic patch preview, and Draft Fix PRs). Trigger
-  whenever the user asks about vulnerabilities, SAST findings, CVEs, SBOM
-  supply chain impact, SARIF export, security suppressions, or fixing security
-  alerts.
+  Audit repository security via `repo_security` (Deep Scan SAST/AST/taint,
+  SCA reachability, org-wide SBOM Supply Chain Impact, SARIF exports, patch
+  previews, Draft Fix PRs). Trigger for vulnerabilities, CVEs, or security alerts.
 user-invocable: true
 ---
 

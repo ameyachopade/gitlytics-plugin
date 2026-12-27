@@ -1,12 +1,9 @@
 ---
 name: gitlytics-guard
 description: >-
-  Review pull requests and enforce code quality using Gitlytics Code Guard via
-  `repo_guard` (PR Walkthroughs, Pre-Merge Checks, guard policies, review
-  threads, AI Slop checks, Fix Packets, and Draft Fix PRs) alongside the
-  Pre-Edit Behavioral Risk Gate. Trigger whenever the user asks to review a PR,
-  generate a PR walkthrough, run pre-merge checks, inspect guard policies or
-  threads, post a review suggestion, or open a Guard Fix PR.
+  Review pull requests and enforce code quality via `repo_guard` (PR
+  Walkthroughs, Pre-Merge Checks, policies, AI Slop checks, Fix Packets, Draft
+  Fix PRs) and Pre-Edit Risk Gates. Trigger for PR reviews or Guard checks.
 user-invocable: true
 ---
 

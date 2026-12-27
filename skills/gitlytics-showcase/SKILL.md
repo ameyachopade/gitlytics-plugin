@@ -1,14 +1,9 @@
 ---
 name: gitlytics-showcase
 description: >-
-  Design, validate, and embed GitHub README profile cards, tech-stack badges,
-  live repo and ecosystem badges (`views`, `clones`, `stars`, `used_by.svg`,
-  `openssf.svg`), PyPI/npm/skills.sh badges, dual light/dark `<picture>`
-  layouts, interactive Widget Studio previews, and Developer Portfolio dossiers
-  (`portfolio.gitlytics.dev`, 12 coding/AI platforms, recruiter briefs, and
-  `/badge/portfolio/{slug}`). Trigger whenever the user wants to upgrade a
-  README, add SVG or 2x PNG badges/cards, pick themes or tech logos, launch
-  Widget Studio, or manage their Gitlytics Developer Portfolio.
+  Build and validate GitHub README profile cards, SVG/2x PNG badges, tech logos,
+  Widget Studio previews, and Developer Portfolios. Trigger for README upgrades,
+  badges, themes, or portfolio management.
 user-invocable: true
 ---
 

@@ -1,15 +1,9 @@
 ---
 name: gitlytics-analytics
 description: >-
-  Audit GitHub repository traffic trends, diagnose view/clone spikes or drops,
-  run Pre-Edit Behavioral Risk Gates and AST architecture checks (cyclic
-  dependencies, God Modules) before changing files, compare traffic periods,
-  inspect DORA delivery metrics, CI observability, CHAOSS community health,
-  Org Command Center rollups, package download telemetry, star trajectories,
-  and unified 4-pillar AI health scorecards (`solo_oss` or `team` mode).
-  Trigger whenever the user asks about GitHub repo views, clones, referrers,
-  star growth, repository health, pre-edit file risk, cyclic dependencies, God
-  Modules, DORA metrics, CI flakes, package downloads, or traffic anomalies.
+  Audit GitHub traffic trends, 4-pillar repo health, DORA metrics, CI flakes,
+  package downloads, AST cycles, and Pre-Edit Risk Gates. Trigger for repo
+  views, clones, stars, health scorecards, or pre-edit file risk checks.
 user-invocable: true
 ---
 

@@ -2,11 +2,8 @@
 name: gitlytics-triage
 description: >-
   Manage Gitlytics Triage Inbox workflows via `workspace_triage` (prioritize
-  pull requests and issues, inspect collaborators and CODEOWNERS routing, list
-  and preview triage automations, assign reviewers/issues, update labels, and
-  mark items triaged) alongside Org Command Center and DORA rollups. Trigger
-  whenever the user asks about the triage inbox, PR queue, reviewer routing,
-  issue labeling, priorities, or bulk triage actions.
+  PRs/issues, CODEOWNERS routing, automations, reviewer assignments, labels).
+  Trigger for triage inbox, PR queue, or reviewer routing tasks.
 user-invocable: true
 ---
 
