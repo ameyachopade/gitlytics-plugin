@@ -9,7 +9,7 @@ user-invocable: true
 
 # Gitlytics Security Skill
 
-Prioritize and remediate real, reachable security vulnerabilities with `repo_security` and the interactive Guard & Security MCP App (`ui://gitlytics/guard-security.html`).
+Prioritize and remediate real, reachable security vulnerabilities with `repo_security` and the Guard & Security view (including AI Health) in the unified Gitlytics MCP App (`ui://gitlytics/guard-security.html`).
 
 ## Security & Approval Rules
 

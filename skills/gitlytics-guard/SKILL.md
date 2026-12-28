@@ -9,7 +9,7 @@ user-invocable: true
 
 # Gitlytics Guard Skill
 
-Deliver sharp, low-noise PR reviews using `repo_guard`, `repo_intelligence`, and the Guard & Security MCP App (`ui://gitlytics/guard-security.html`).
+Deliver sharp, low-noise PR reviews using `repo_guard`, `repo_intelligence`, and the Guard & Security view (including AI Health) in the unified Gitlytics MCP App (`ui://gitlytics/guard-security.html`).
 
 ## Security & Approval Rules
 

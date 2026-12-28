@@ -25,11 +25,11 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Grok Build**, **Codex**, and **OpenCode** (plus any MCP or `npx skills` compatible agent) to Gitlytics' Git Intelligence platform with 7 cohesive skills and 3 delegate agents: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 4 interactive MCP Apps, persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Grok Build**, **Codex**, and **OpenCode** (plus any MCP or `npx skills` compatible agent) to Gitlytics' Git Intelligence platform with 7 cohesive skills and 3 delegate agents: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 1 unified Gitlytics MCP App (single `Gitlytics` global sidebar entrypoint with 4 built-in views plus 4 `aux_pane` side-pane launchers and automatic inline chat routing), persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
 
 <br/>
 
-**[Quick Start](#-quick-start)** · **[Cloud MCP Tools](#-exposed-cloud-mcp-tools-12-canonical-tools)** · **[Local MCP Tools](#-optional-localoffline-stdio-mode-gitlytics-v0140)** · **[MCP Apps](#-interactive-mcp-apps)** · **[Skills & Agents](#included-skills-7-and-agents-3)** · **[Distribution](#distribution-per-host)** · **[Structure](#-repository-structure)** · **[Ecosystem](#-the-gitlytics-ecosystem)**
+**[Quick Start](#-quick-start)** · **[Cloud MCP Tools](#-exposed-cloud-mcp-tools-12-canonical-tools)** · **[Local MCP Tools](#-optional-localoffline-stdio-mode-gitlytics-v0140)** · **[MCP App](#unified-interactive-mcp-app)** · **[Skills & Agents](#included-skills-7-and-agents-3)** · **[Distribution](#distribution-per-host)** · **[Structure](#-repository-structure)** · **[Ecosystem](#-the-gitlytics-ecosystem)**
 
 </div>
 
@@ -158,7 +158,7 @@ All 12 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`) return com
 
 | Tool | Purpose |
 | :--- | :--- |
-| `widgets` | Unified widget catalog, validator, and studio: browse all 50 profile cards, 50 themes, 50 visual variants (25 Studio + 25 Shader), shapes, and 200 verified tech logo slugs (`action="catalog"`, `section="logos"` + `query` or `queries=[...]` up to 25); validate/generate 1 to 30 SVG URLs, Markdown, HTML, and `<picture>` embeds (`action="embed"`); or launch the interactive Widget Studio MCP App (`action="studio"`). |
+| `widgets` | Unified widget catalog, validator, and studio: browse all 50 profile cards, 50 themes, 50 visual variants (25 Studio + 25 Shader), shapes, and 200 verified tech logo slugs (`action="catalog"`, `section="logos"` + `query` or `queries=[...]` up to 25); validate/generate 1 to 30 SVG URLs, Markdown, HTML, and `<picture>` embeds (`action="embed"`); or open the Widget Studio view in the unified Gitlytics MCP App (`action="studio"`). |
 | `gitlytics_docs` | Searches curated public Gitlytics documentation offline (`.gitlytics.yml` schema, CLI commands, Cloud and Local MCP tools/toolsets, Widgets Studio, Portfolio, and GitHub Action scheduling) with zero login required. |
 | `public_profile` | Fetches cached public GitHub user stats (`username`), top repositories, and optional cumulative star history & milestone projection (`owner`, `repo`, `include_star_history`, `limit`, `response_format`). |
 | `package_telemetry` | Fetches cached download counts (`downloads_last_day`/`week`/`month`) and latest version metadata for `ecosystem` (`pypi`, `npm`, `crates`, `docker`) and `package` (`response_format`). |
@@ -180,20 +180,20 @@ All 12 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`) return com
 
 * **Read-Only Guard (`X-MCP-Readonly: true`):** Blocks all mutating or live-refresh MCP calls (`portfolio`, `repo_traffic(refresh=true)`, `repo_health(refresh=true)`, `repo_security`, `repo_guard`, and `workspace_triage` write actions) with `code="readonly_mode"`.
 * **Prompt-Injection Lockdown (`X-MCP-Lockdown: true`):** Redacts untrusted free-text prose fields (bios, commit/PR bodies, release notes, AI narratives) with `[redacted by X-MCP-Lockdown]` while preserving measured structural metrics and setting `meta.lockdown_applied: true`.
-* **Hidden App-Only UI Helpers (`visibility: ["app"]`):** `app_switch_window`, `app_filter_findings`, `app_filter_security`, and `app_filter_triage` are omitted from standard LLM `tools/list` while callable directly by interactive MCP Apps for instant time-window switching and finding/triage filters.
+* **Hidden App-Only UI Helpers (`visibility: ["app"]`):** `app_switch_window`, `app_filter_findings`, `app_filter_security`, and `app_filter_triage` are omitted from standard LLM `tools/list` while callable directly by the unified Gitlytics MCP App for instant time-window switching and finding/triage filters.
 
-### Interactive MCP Apps
+### Unified Interactive MCP App
 
-Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity) automatically render 4 interactive UI views while CLI and text-only agents continue receiving compact structured JSON:
+Clients that support MCP Apps (`text/html;profile=mcp-app`, such as Antigravity) render **1 unified Gitlytics MCP App** with a single **`Gitlytics`** global sidebar entrypoint, 4 built-in views, 4 `aux_pane` side-pane launchers, and automatic inline chat routing, while CLI and text-only agents continue receiving compact structured JSON:
 
-| MCP App (`ui://` Resource) | Triggered By | Highlights |
+| Built-in View (`ui://` Route) | Triggered By / `aux_pane` Launcher | Highlights |
 | :--- | :--- | :--- |
-| **Gitlytics Workspace** (`ui://gitlytics/workspace.html`; legacy alias `ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic`, `workspace_triage` | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, triage inbox filters, and instant `app_switch_window` time-window switching. |
-| **Gitlytics Guard & Security** (`ui://gitlytics/guard-security.html`; legacy alias `ui://gitlytics/health-scorecard.html`) | `repo_intelligence`, `repo_health`, `repo_security`, `repo_guard` | Unified 4-pillar health gauge (`solo_oss`/`team`), Measured vs AI Synthesis provenance badges, Code Guard policy & PR walkthroughs, security findings triage, score history sparkline, and instant `app_filter_findings` / `app_filter_security` filtering. |
-| **Gitlytics Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widgets` | Dynamic catalog loading (50 cards, 50 themes, 50 visual variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, 2x PNG export, batch reordering, and live `+ Add Tech Badge` composer. |
-| **Gitlytics Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `portfolio` | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and AI recruiter brief inside chat. |
+| **Workspace & Triage** (`ui://gitlytics/workspace.html`; legacy alias `ui://gitlytics/traffic-dashboard.html`) | `workspace_overview`, `repo_traffic`, `workspace_triage` (`Gitlytics Workspace`) | Interactive Line/Bar charts with click-to-pin HUD, Views/Uniques/Clones/Avg toggles, clickable Referrers & Paths, Star History curve, triage inbox filters, and instant `app_switch_window` time-window switching. |
+| **Guard & Security (including AI Health)** (`ui://gitlytics/guard-security.html`; legacy alias `ui://gitlytics/health-scorecard.html`) | `repo_intelligence`, `repo_health`, `repo_security`, `repo_guard` (`Gitlytics Guard & Security`) | Unified 4-pillar AI Health gauge (`solo_oss`/`team`), Measured vs AI Synthesis provenance badges, Code Guard policy & PR walkthroughs, Deep Scan security findings triage, score history sparkline, and instant `app_filter_findings` / `app_filter_security` filtering. |
+| **Portfolio Preview** (`ui://gitlytics/portfolio-preview.html`) | `portfolio` (`Gitlytics Portfolio Preview`) | Live preview of your `portfolio.gitlytics.dev` recruiter dossier: verified GitHub stars, 30d package downloads, 12 coding platforms, and AI recruiter brief inside chat. |
+| **Widget Studio** (`ui://gitlytics/badge-studio.html`) | `widgets` (`Gitlytics Widget Studio`) | Dynamic catalog loading (50 cards, 50 themes, 50 visual variants, valid shapes), searchable warm popover dropdowns, Dual Light/Dark Split View, 2x PNG export, batch reordering, and live `+ Add Tech Badge` composer. |
 
-All four apps implement `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
+The unified Gitlytics MCP App implements `inline`, `fullscreen`, and `pip` display mode negotiation automatically when advertised by the host.
 
 ### MCP Resources & Prompts
 

@@ -25,10 +25,10 @@ Create cohesive, server-validated README visuals (`https://api.gitlytics.dev`) a
 1. Inspect repository manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Dockerfile`, `.github/workflows/`) to detect the real stack, package names, and `owner/repo`.
 2. Call `widgets(action="catalog", section="logos", queries=[...])` once for all detected technologies, plus `sections=["cards", "themes", "variants", "shapes"], compact=True` if selecting card/theme styling.
 3. Call `widgets(action="embed", ...)` with `defaults` and `items=[...]` (`card`, `tech_badge`, `static_badge`, `live_badge` supporting `views`/`clones`/`stars`/`used_by`/`openssf`, `pypi_badge`, `npm_badge`, `skills_badge`, `logo`). Use `kind="static_badge"` for non-brand architecture concepts (e.g. `MCP`, `RAG`).
-4. To design interactively inside supported hosts, call `widgets(action="studio")` to launch the Widget Studio MCP App (`ui://gitlytics/badge-studio.html`).
+4. To design interactively inside supported hosts, call `widgets(action="studio")` to open the Widget Studio view in the unified Gitlytics MCP App (`ui://gitlytics/badge-studio.html`).
 
 ### B. Developer Portfolio (`portfolio`)
-1. Call `portfolio(action="get")` to inspect the live dossier (GitHub stats, package downloads, 12 verified coding/AI platforms, recruiter brief, and `/badge/portfolio/{slug}` badge URL) and render the Portfolio Preview MCP App (`ui://gitlytics/portfolio-preview.html`).
+1. Call `portfolio(action="get")` to inspect the live dossier (GitHub stats, package downloads, 12 verified coding/AI platforms, recruiter brief, and `/badge/portfolio/{slug}` badge URL) and render the Portfolio Preview view in the unified Gitlytics MCP App (`ui://gitlytics/portfolio-preview.html`).
 2. Only call `portfolio(action="update")` or `portfolio(action="generate_brief")` after showing the exact changes and getting explicit user confirmation.
 
 See [references/showcase-recipes.md](references/showcase-recipes.md) for batch badge rows, `<picture>` dark/light cards, 2-column grids, and verified slug reminders.

@@ -1,6 +1,6 @@
 # Contributing to Gitlytics Agent Plugin & Skills
 
-Thank you for contributing to the **Gitlytics Ecosystem**. This repository distributes the official Antigravity plugin, MCP configurations (`https://api.gitlytics.dev/mcp-oauth`, `https://api.gitlytics.dev/mcp`, `https://api.gitlytics.dev/mcp/x/{toolset}`, and local stdio), and 4 Vercel Agent Skills (`npx skills add ameyachopade/gitlytics-plugin -g`).
+Thank you for contributing to the **Gitlytics Ecosystem**. This repository distributes the official Antigravity plugin, MCP configurations (`https://api.gitlytics.dev/mcp-oauth`, `https://api.gitlytics.dev/mcp`, `https://api.gitlytics.dev/mcp/x/{toolset}`, and local stdio), 7 cohesive Vercel Agent Skills (`npx skills add ameyachopade/gitlytics-plugin -g`), and 3 delegate agents.
 
 ## Getting Started
 
@@ -48,9 +48,9 @@ This verifies:
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| [gitlytics](https://github.com/ameyachopade/gitlytics) | Core Python library, CLI (`v0.14.0+`, 12 commands including `audit`), pure-Git analyzer, local stdio MCP & local dashboard | [PyPI](https://pypi.org/project/gitlytics) |
+| [gitlytics](https://github.com/ameyachopade/gitlytics) | Core Python library, CLI (`v0.14.0+`, 13 commands including `audit` and `setup`), pure-Git analyzer, local stdio MCP & local dashboard | [PyPI](https://pypi.org/project/gitlytics) |
 | [gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm) | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
-| [gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin) *(this repo)* | Official Antigravity plugin, MCP config & 4 `npx skills` | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
+| [gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin) *(this repo)* | Official multi-host plugin, MCP config, 7 `npx skills`, and 3 delegate agents | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | [gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation) | Composite GitHub Action for automated CSV backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
 | **Gitlytics Portfolio** | Verified recruiter portfolio across GitHub, 12 coding platforms & package telemetry | [portfolio.gitlytics.dev](https://portfolio.gitlytics.dev) |
 | **Gitlytics Web & Docs** | Homepage, Docs Hub & Engineering Blog | [gitlytics.dev](https://gitlytics.dev) / [docs.gitlytics.dev](https://docs.gitlytics.dev) / [blog.gitlytics.dev](https://blog.gitlytics.dev) |

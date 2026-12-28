@@ -1,6 +1,6 @@
 # Security Policy - Gitlytics Agent Plugin & Skills
 
-This repository is part of the **Gitlytics Ecosystem** and distributes the official Antigravity plugin, MCP configurations, and 4 Vercel Agent Skills (`npx skills add ameyachopade/gitlytics-plugin -g`).
+This repository is part of the **Gitlytics Ecosystem** and distributes the official multi-host plugin, MCP configurations, 7 cohesive Vercel Agent Skills (`npx skills add ameyachopade/gitlytics-plugin -g`), and 3 delegate agents.
 
 ## Supported Versions
 
