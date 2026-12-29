@@ -17,7 +17,7 @@ Turn archived GitHub traffic snapshots, behavioral risk gates, star trajectories
 
 1. **Public vs private tools:** `public_profile`, `package_telemetry`, and `gitlytics_docs` require zero login. Private workspace tools use OAuth 2.1 (`https://api.gitlytics.dev/mcp-oauth`) or scoped `glt_live_...` keys (`read:traffic` / `read:analysis`). Never ask for raw GitHub PATs in chat.
 2. **Default to `response_format="concise"`** and paginate long lists with `limit` + `cursor` from `meta.next_cursor`.
-3. **Offline/local mode:** Use `local_vault_summary`, `local_query_csv_vault`, `local_star_history`, `local_repo_analyze`, and `local_repo_audit` (zero token required for pure-Git analysis).
+3. **Offline/local mode:** Use `local_vault_summary`, `local_query_csv_vault`, `local_star_history`, `local_repo_analyze`, `local_repo_audit`, and `local_test_impact` (zero token required for pure-Git analysis).
 
 ## Workflow
 

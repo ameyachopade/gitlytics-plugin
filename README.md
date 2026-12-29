@@ -25,7 +25,7 @@
 
 <br/>
 
-Connect **Antigravity**, **Claude Code**, **Grok Build**, **Codex**, and **OpenCode** (plus any MCP or `npx skills` compatible agent) to Gitlytics' Git Intelligence platform with 7 cohesive skills and 3 delegate agents: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 10 uniform local MCP tools, 1 unified Gitlytics MCP App (single `Gitlytics` global sidebar entrypoint with 4 built-in views plus 4 `aux_pane` side-pane launchers and automatic inline chat routing), persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
+Connect **Antigravity**, **Claude Code**, **Grok Build**, **Codex**, and **OpenCode** (plus any MCP or `npx skills` compatible agent) to Gitlytics' Git Intelligence platform with 7 cohesive skills and 3 delegate agents: **Code Guard**, **Security Deep Scan & Delta Scan**, **Triage Inbox**, Cloud AST analytics, 12 canonical Cloud MCP tools across 5 composable toolsets, 11 uniform local MCP tools, 1 unified Gitlytics MCP App (single `Gitlytics` global sidebar entrypoint with 4 built-in views plus 4 `aux_pane` side-pane launchers and automatic inline chat routing), persistent telemetry, and 50-card / 50-theme / 50-variant SVG/2x PNG README widgets.
 
 <br/>
 
@@ -108,17 +108,17 @@ codex mcp add gitlytics --url https://api.gitlytics.dev/mcp-oauth
 **Headless / CI API Key Fallback:**
 Pass `Authorization: Bearer ${GITLYTICS_API_KEY}` in your client's `headers` on `https://api.gitlytics.dev/mcp` (or `--header "Authorization: Bearer ${GITLYTICS_API_KEY}"` in Claude Code).
 
-### 3. Optional Local/Offline Stdio Mode (`gitlytics v0.14.0+`)
+### 3. Optional Local/Offline Stdio Mode (`gitlytics v0.15.0+`)
 
 For privacy-first users querying local `traffic_*.csv` archives or running pure-Git pre-edit risk gates, audits, and release checks without touching Gitlytics Cloud:
 
 ```bash
-pip install "gitlytics>=0.14.0"
+pip install "gitlytics>=0.15.0"
 # Optional pandas/numpy extra for dataframe workflows:
-# pip install "gitlytics[dataframe]>=0.14.0"
+# pip install "gitlytics[dataframe]>=0.15.0"
 export GITLYTICS_TOKEN="your_github_token_in_env"
 
-# Local stdio MCP server (zero extra MCP dependencies; 10 uniform local_* tools)
+# Local stdio MCP server (zero extra MCP dependencies; 11 uniform local_* tools)
 gitlytics mcp --data-dir ./data
 
 # Hardened local stdio MCP with toolset selection & prompt-injection lockdown
@@ -130,9 +130,9 @@ gitlytics analyze . --staged --json
 gitlytics audit . --days 90 --json
 ```
 
-**10 Uniform Local Stdio Tools (3 Local Toolsets):**
+**11 Uniform Local Stdio Tools (3 Local Toolsets):**
 * **`vault`:** `local_vault_summary`, `local_query_csv_vault`, `local_fetch_traffic`, `local_sync_archive`, `local_star_history`
-* **`git`:** `local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`
+* **`git`:** `local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`, `local_test_impact`
 * **`widgets`:** `local_widget_embed`
 * **CLI flags & env vars:** `--readonly`, `--lockdown`, `--toolsets` (`GITLYTICS_MCP_TOOLSETS`), `--exclude-tools` (`GITLYTICS_MCP_EXCLUDE_TOOLS`).
 * **Silent backward-compatible legacy aliases:** `local_build_widget_embed` and `local_build_widget_batch` route to `local_widget_embed`; `analyze_local_repo` and `local_analyze_repo` route to `local_repo_analyze`.
@@ -223,7 +223,7 @@ One canonical `skills/` and `agents/` folder serves every host. Nothing is dupli
 | [`gitlytics-guard`](skills/gitlytics-guard/SKILL.md) | `repo_guard`: PR Walkthroughs, Pre-Merge Checks, guard policies, review threads, suggestions, and Guard Fix PRs, paired with the Pre-Edit Behavioral Risk Gate. |
 | [`gitlytics-triage`](skills/gitlytics-triage/SKILL.md) | `workspace_triage`: triage inbox, collaborators, automations, reviewer and issue assignment, labels, priorities, and bulk triage with confirmation gates. |
 | [`gitlytics-analytics`](skills/gitlytics-analytics/SKILL.md) | Traffic anomalies, `repo_brief`, 4-pillar AI health (`solo_oss` / `team`), Pre-Edit Risk Gate, AST cycles and God Modules, DORA, CI observability, CHAOSS, package telemetry. |
-| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Traffic archiving Action, `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics audit` / `gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml`, signed webhooks, safe self-hosted dashboard (`v0.14.0+`). |
+| [`gitlytics-automation`](skills/gitlytics-automation/SKILL.md) | Traffic archiving Action, `gitlytics-gate` PR Risk Gate Action, `.pre-commit-hooks.yaml`, `gitlytics audit` / `gate` / `release-check` / OIDC `coverage upload`, `.gitlytics.yml`, signed webhooks, safe self-hosted dashboard (`v0.15.0+`). |
 | [`gitlytics-showcase`](skills/gitlytics-showcase/SKILL.md) | 50 profile cards, 50 themes, 50 visual variants, 200 tech logos, live and ecosystem badges (`used_by.svg`, `openssf.svg`), dual-theme `<picture>`, Widget Studio, and Developer Portfolio (`portfolio.gitlytics.dev`). |
 
 | Delegate Agent | Permission Boundary |
@@ -297,7 +297,7 @@ python scripts/validate_plugin.py
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`v0.14.0+`, 13 commands: `fetch`, `sync`, `doctor`, `report`, `analyze`, `audit`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`, `setup`), optional `[dataframe]` extra, `py.typed`, reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
+| **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI (`v0.15.0+`, 15 commands: `fetch`, `sync`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `gate`, `release-check`, `coverage`, `stars`, `dashboard`, `mcp`, `setup`), optional `[dataframe]` extra, `py.typed`, reusable `gitlytics-gate` Action, `.pre-commit-hooks.yaml`, and self-hosted local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
 | **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** *(this repo)* | Official multi-host plugin (Antigravity, Claude Code, Grok Build, Codex, OpenCode): 7 skills, 3 agents & MCP configs | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |

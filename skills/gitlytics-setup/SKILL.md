@@ -16,7 +16,7 @@ Get Gitlytics connected cleanly in Antigravity, Claude Code, Grok Build, Codex, 
 1. **Never ask for raw GitHub PATs or API keys in chat.**
    - **Public Cloud MCP (`https://api.gitlytics.dev/mcp`):** Zero login needed for `widgets`, `gitlytics_docs`, `public_profile`, and `package_telemetry`.
    - **Private Cloud MCP (`https://api.gitlytics.dev/mcp-oauth`):** Use OAuth 2.1 browser sign-in in supported hosts (primary). For headless/CI setups, direct users to mint a scoped `glt_live_...` API key at `https://dashboard.gitlytics.dev/integrations` and pass it via environment variable (`Authorization: Bearer ${GITLYTICS_API_KEY}`).
-   - **Local Stdio MCP (`gitlytics mcp` or `npx -y @gitlytics/cli mcp --mode local`):** Separate from Cloud MCP auth. Export `GITLYTICS_TOKEN` in the process environment only when live GitHub sync is needed; pure-Git tools (`local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`) require zero token and zero network.
+   - **Local Stdio MCP (`gitlytics mcp` or `npx -y @gitlytics/cli mcp --mode local`):** Separate from Cloud MCP auth. Export `GITLYTICS_TOKEN` in the process environment only when live GitHub sync is needed; pure-Git tools (`local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`, `local_test_impact`) require zero token and zero network.
 
 ## Workflow
 
@@ -29,11 +29,11 @@ Call `workspace_overview(action="connection_status")` to verify authentication, 
 For local CSV vaults, offline pure-Git risk gates, or automatic MCP config writing across Antigravity, Claude Code, Codex, Cursor, and OpenCode:
 ```bash
 npx -y @gitlytics/cli setup     # zero-install (or: pipx run gitlytics setup / uvx gitlytics setup)
-pip install "gitlytics>=0.14.0" # or: npm install -g @gitlytics/cli
+pip install "gitlytics>=0.15.0" # or: npm install -g @gitlytics/cli
 gitlytics setup                 # interactive agent picker (supports --yes, --target, --toolset, --dry-run, --print-config, --uninstall)
 gitlytics doctor
 ```
-Add `[dataframe]` (`pip install "gitlytics[dataframe]>=0.14.0"`) only if pandas/numpy dataframe helpers are needed.
+Add `[dataframe]` (`pip install "gitlytics[dataframe]>=0.15.0"`) only if pandas/numpy dataframe helpers are needed.
 
 ### Step 3: Recommend Lean Toolsets & Hardening
 Match the endpoint or flags to the task so context stays small:

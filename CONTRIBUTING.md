@@ -25,7 +25,7 @@ python scripts/validate_plugin.py
 This verifies:
 - `plugin.json` conforms strictly to the Antigravity plugin schema and uses plain-English descriptions.
 - All JSON files (`plugin.json`, `server.json`, `opencode.json`, `mcp_config.json`, `mcp_config.local.json`, `.mcp.json`, `.claude-plugin/*.json`, `.codex-plugin/plugin.json`, and `evals/evals.json`) are valid, version-aligned, and properly namespaced.
-- `README.md` preserves its managed ecosystem badge block and documents all 12 canonical Cloud tools, 5 Cloud toolsets, and 10 uniform `local_*` tools.
+- `README.md` preserves its managed ecosystem badge block and documents all 12 canonical Cloud tools, 5 Cloud toolsets, and 11 uniform `local_*` tools.
 - Every `skills/<name>/SKILL.md` has valid YAML frontmatter matching its directory name, stays under 500 lines, has valid relative `references/` links, and includes `evals/evals.json`.
 - `rules/AGENTS.md` has no YAML frontmatter.
 - Zero em dashes, en dashes, sparkle icons, disallowed repository references, stale CLI version pins, or unnoted legacy tool aliases appear in text files.
@@ -34,7 +34,7 @@ This verifies:
 
 - **Concise Skills**: Keep `SKILL.md` files concise and imperative (under 350 lines preferred) and move long examples or playbooks into `references/`.
 - **Live Catalog Discovery**: Never invent or guess Gitlytics card slugs, theme IDs, variants, or tech logo slugs; always instruct agents to discover via `widgets(action="catalog", ...)` (including `section="logos"` + `queries=[...]`) and validate via `widgets(action="embed", ...)`.
-- **Canonical Tool Names**: Always use the 12 canonical Cloud tools (`widgets`, `portfolio`, `gitlytics_docs`, `public_profile`, `package_telemetry`, `workspace_overview`, `repo_traffic`, `repo_intelligence`, `repo_health`, `repo_security`, `repo_guard`, `workspace_triage`) and 10 uniform local tools (`local_vault_summary`, `local_query_csv_vault`, `local_fetch_traffic`, `local_sync_archive`, `local_star_history`, `local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`, `local_widget_embed`).
+- **Canonical Tool Names**: Always use the 12 canonical Cloud tools (`widgets`, `portfolio`, `gitlytics_docs`, `public_profile`, `package_telemetry`, `workspace_overview`, `repo_traffic`, `repo_intelligence`, `repo_health`, `repo_security`, `repo_guard`, `workspace_triage`) and 11 uniform local tools (`local_vault_summary`, `local_query_csv_vault`, `local_fetch_traffic`, `local_sync_archive`, `local_star_history`, `local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`, `local_test_impact`, `local_widget_embed`).
 - **Zero Secrets**: Never commit API keys, OAuth tokens, or GitHub PATs.
 - **Security Issues**: Follow [SECURITY.md](SECURITY.md) and report vulnerabilities privately.
 
@@ -48,7 +48,7 @@ This verifies:
 
 | Project | Role | Link |
 | :--- | :--- | :--- |
-| [gitlytics](https://github.com/ameyachopade/gitlytics) | Core Python library, CLI (`v0.14.0+`, 13 commands including `audit` and `setup`), pure-Git analyzer, local stdio MCP & local dashboard | [PyPI](https://pypi.org/project/gitlytics) |
+| [gitlytics](https://github.com/ameyachopade/gitlytics) | Core Python library, CLI (`v0.15.0+`, 15 commands including `hook`, `test-impact`, `audit`, and `setup`), pure-Git analyzer, local stdio MCP & local dashboard | [PyPI](https://pypi.org/project/gitlytics) |
 | [gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm) | Zero-dependency Node.js CLI, JS/TS SDK, dual-mode MCP & local dashboard | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
 | [gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin) *(this repo)* | Official multi-host plugin, MCP config, 7 `npx skills`, and 3 delegate agents | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | [gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation) | Composite GitHub Action for automated CSV backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |

@@ -9,7 +9,7 @@ user-invocable: true
 
 # Gitlytics Automation & Archiving Skill
 
-Automate indefinite GitHub traffic archiving, declarative `.gitlytics.yml` risk gating (`gitlytics v0.14.0+`, 13 commands), and safe local/self-hosted deployments without leaking secrets.
+Automate indefinite GitHub traffic archiving, declarative `.gitlytics.yml` risk gating (`gitlytics v0.15.0+`, 15 commands), and safe local/self-hosted deployments without leaking secrets.
 
 ## Security Rules
 
@@ -21,10 +21,10 @@ Automate indefinite GitHub traffic archiving, declarative `.gitlytics.yml` risk 
 ## Workflow
 
 1. **Defeat the 14-day traffic cliff** using the SHA-pinned GitHub Action (`ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` on `0 0 1,8,15,22 * *`) or local `gitlytics sync` / `npx @gitlytics/cli sync` (interchangeable 22-column CSV vault).
-2. **Wire PR Risk Gating & Audits (`gitlytics v0.14.0+`):**
+2. **Wire PR Risk Gating & Audits (`gitlytics v0.15.0+`):**
    - Pre-commit: `.pre-commit-hooks.yaml` (`id: gitlytics-risk-gate`)
    - CI PR Check: `ameyachopade/gitlytics/gate@main` (`advisory` or `blocking`, optional `upload-sarif: "true"`)
-   - Local commands: `gitlytics audit . --days 90 --json`, `gitlytics gate --staged --json`, `gitlytics release-check`, and zero-secret OIDC `gitlytics coverage upload`.
+   - Local commands: `gitlytics audit . --days 90 --json`, `gitlytics hook check`, `gitlytics test-impact --staged --json`, `gitlytics gate --staged --json`, `gitlytics release-check`, and zero-secret OIDC `gitlytics coverage upload`.
 3. **Add `.gitlytics.yml`** guardrails (`deny_new_cycles`, `forbidden_imports`, path-glob rules).
 4. **Configure Signed Outbound Webhooks** (`X-Gitlytics-Signature-256`) or local stdio MCP flags (`--readonly`, `--lockdown`, `--toolsets vault,git,widgets`, `--exclude-tools`).
 

@@ -358,7 +358,7 @@ def validate() -> list[str]:
         if "10 canonical" in content.lower():
             _fail(errors, f"Stale '10 canonical' count found in {rel}")
         if STALE_VERSION_RE.search(content):
-            _fail(errors, f"Stale CLI version pin (< 0.14.0) found in {rel}")
+            _fail(errors, f"Stale CLI version pin (< 0.15.0) found in {rel}")
 
         for line_no, line in enumerate(content.splitlines(), start=1):
             lower_line = line.lower()
