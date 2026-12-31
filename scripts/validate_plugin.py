@@ -64,6 +64,7 @@ ALLOWED_GITLYTICS_TOKENS = {
     "gitlytics-signature-256",
     "gitlytics-traffic",
     "gitlytics-v0140",
+    "gitlytics-v0160",
 }
 REPO_REF_RE = re.compile(
     r"(?:github\.com/[a-zA-Z0-9_.-]+/|ameyachopade/)(gitlytics(?:-[a-z0-9-]+)?)",

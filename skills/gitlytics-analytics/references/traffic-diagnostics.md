@@ -17,7 +17,7 @@
 
 ## Pre-Edit Behavioral Risk Gate (`repo_intelligence(files=[...])` & `gitlytics analyze`)
 
-Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` or offline via `gitlytics v0.15.0+` (`local_repo_analyze(files=[...], response_format="concise")`, `local_gate_check`, `local_repo_audit`, or `gitlytics analyze --files ... --staged --json` / `gitlytics audit . --days 90 --json`):
+Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` or offline via `gitlytics v0.16.0+` (`local_repo_analyze(files=[...], response_format="concise")`, `local_gate_check`, `local_repo_audit`, or `gitlytics analyze --files ... --staged --json` / `gitlytics audit . --days 90 --json`):
 
 - **`risk_level` (`low` / `medium` / `high`)**: Aggregated from hotspot rank, 14-day rework rate, inactive primary author (knowledge loss), missing temporal co-change partners, matched `.gitlytics.yml` rules, and failing `head_ci_status`.
 - **`missing_cochange_files`**: Files historically edited alongside the target files (`coupling_ratio`, `shared_commits`) that are not yet in the planned change set.
@@ -46,7 +46,7 @@ Before editing core or high-churn files, evaluate change risk via Cloud MCP `rep
 ### Option A: Companion GitHub Action (Recommended for Cloudless Archiving)
 Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
 
-### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.15.0+` CLI)
+### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.16.0+` CLI)
 ```bash
 export GITLYTICS_TOKEN="your_token_in_env_only"
 gitlytics sync --data-dir "./data" --public-only --schedule-cron "0 23 * * *"

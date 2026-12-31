@@ -11,6 +11,14 @@ user-invocable: true
 
 Deliver sharp, low-noise PR reviews using `repo_guard`, `repo_intelligence`, and the Guard & Security view (including AI Health) in the unified Gitlytics MCP App (`ui://gitlytics/guard-security.html`).
 
+## Platform facts
+
+- Python CLI `gitlytics` 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`.
+- The plugin ships 7 Agent Skills: `gitlytics-setup`, `gitlytics-security`, `gitlytics-guard`, `gitlytics-triage`, `gitlytics-analytics`, `gitlytics-automation`, and `gitlytics-showcase`.
+- Hosted MCP exposes 1 unified Gitlytics MCP App with 4 views: Workspace & Triage, Guard & Security, Portfolio Preview, and Widget Studio.
+- Python local MCP exposes 11 `local_*` tools. Node local MCP exposes 10 `local_*` tools.
+- Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
+
 ## Security & Approval Rules
 
 1. **Least-privilege scopes:** Read actions require `read:guard`; mutating actions require `write:guard`.
@@ -33,7 +41,7 @@ Deliver sharp, low-noise PR reviews using `repo_guard`, `repo_intelligence`, and
 
 1. Pull change risk context with `repo_intelligence(owner, repo, pr_number=..., bucket_filter="source_code")` (missing co-change files, matched `.gitlytics.yml` rules, failing CI).
 2. Read `repo_guard(action="policy", ...)`, `repo_guard(action="pr_walkthrough", ...)`, and `repo_guard(action="pre_merge_checks", ...)` (plus `action="threads"` if reviewing active discussions).
-3. In offline/local mode with no Cloud connection, fall back cleanly to `local_repo_analyze(staged=True)`, `local_gate_check`, and `local_repo_audit`.
+3. In offline/local mode with no Cloud connection, fall back cleanly to `local_repo_analyze(staged=True)`, `local_gate_check`, `local_repo_audit`, and `local_test_impact`.
 4. Report clearly:
    - Verdict (`Ready to merge`, `Merge with follow-ups`, or `Changes requested`)
    - Blocking findings (file, line, why it matters, proposed fix)

@@ -1,0 +1,36 @@
+# Gitlytics Agent Plugin & Skills
+
+> Official MCP configs, 7 Agent Skills, and 3 delegate agents for Gitlytics. Connect coding agents to hosted Cloud MCP or optional local stdio MCP.
+
+Last updated: 2026-12-31.
+
+## Skills (7)
+
+Install with `npx skills add ameyachopade/gitlytics-plugin -g`.
+
+- `gitlytics-setup` : connection, readiness, OAuth 2.1 vs API key, lean toolsets.
+- `gitlytics-security` : Deep Scan, PR Delta Scan, SCA reachability, SBOM impact, SARIF.
+- `gitlytics-guard` : PR Walkthroughs, Pre-Merge Checks, Guard policies, review threads.
+- `gitlytics-triage` : triage inbox, assignment, labels, priorities, bulk triage.
+- `gitlytics-analytics` : traffic, health, risk gate, AST, DORA, CI, packages.
+- `gitlytics-automation` : traffic Action, `gitlytics-gate`, pre-commit, webhooks, dashboard.
+- `gitlytics-showcase` : 50 cards, 50 themes, 50 visual variants, 200 logos, portfolio.
+
+## MCP
+
+- Cloud OAuth: `https://api.gitlytics.dev/mcp-oauth`
+- Cloud public / API key: `https://api.gitlytics.dev/mcp`
+- Toolsets: `https://api.gitlytics.dev/mcp/x/{toolset}` (`core`, `security`, `triage`, `showcase`, `docs`)
+- 12 canonical Cloud tools and 1 unified Gitlytics MCP App with 4 views.
+- Optional local stdio MCP requires Python `gitlytics` v0.16.0+ and exposes 11 uniform `local_*` tools. Node local MCP exposes 10 tools.
+- Python CLI 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, `vault`.
+- Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
+
+## Related public surfaces
+
+- Homepage: https://gitlytics.dev
+- Docs: https://docs.gitlytics.dev/docs/mcp
+- Dashboard: https://dashboard.gitlytics.dev
+- Python CLI: https://github.com/ameyachopade/gitlytics
+- Node CLI: https://github.com/ameyachopade/gitlytics-npm
+- Full docs context: https://docs.gitlytics.dev/llms-full.txt

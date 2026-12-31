@@ -13,6 +13,14 @@ Turn archived GitHub traffic snapshots, behavioral risk gates, star trajectories
 
 *(For Deep Scan / SBOM use `gitlytics-security`; for PR reviews / walkthroughs use `gitlytics-guard`; for triage inbox queues use `gitlytics-triage`; for setup/auth use `gitlytics-setup`.)*
 
+## Platform facts
+
+- Python CLI `gitlytics` 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`.
+- The plugin ships 7 Agent Skills: `gitlytics-setup`, `gitlytics-security`, `gitlytics-guard`, `gitlytics-triage`, `gitlytics-analytics`, `gitlytics-automation`, and `gitlytics-showcase`.
+- Hosted MCP exposes 1 unified Gitlytics MCP App with 4 views: Workspace & Triage, Guard & Security, Portfolio Preview, and Widget Studio.
+- Python local MCP exposes 11 `local_*` tools. Node local MCP exposes 10 `local_*` tools.
+- Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
+
 ## Security & Token Efficiency Rules
 
 1. **Public vs private tools:** `public_profile`, `package_telemetry`, and `gitlytics_docs` require zero login. Private workspace tools use OAuth 2.1 (`https://api.gitlytics.dev/mcp-oauth`) or scoped `glt_live_...` keys (`read:traffic` / `read:analysis`). Never ask for raw GitHub PATs in chat.

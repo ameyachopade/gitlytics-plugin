@@ -36,12 +36,12 @@ Setup checklist:
 2. Save it under **Repository Settings -> Secrets and variables -> Actions** as `TRAFFIC_TOKEN`.
 3. Run the workflow once via **Actions -> Gitlytics Traffic Archive -> Run workflow**.
 
-## 2. Local CLI Scheduled Sync (`gitlytics v0.15.0+`)
+## 2. Local CLI Scheduled Sync (`gitlytics v0.16.0+`)
 
 ```bash
-pip install "gitlytics>=0.15.0"
+pip install "gitlytics>=0.16.0"
 # Optional pandas/numpy extra for dataframe workflows:
-# pip install "gitlytics[dataframe]>=0.15.0"
+# pip install "gitlytics[dataframe]>=0.16.0"
 export GITLYTICS_TOKEN="your_token_in_env_only"
 
 # One-shot snapshot + React dashboard JSON export
@@ -51,7 +51,7 @@ gitlytics sync --data-dir "./data" --public-only --export-json "./data/export.js
 gitlytics sync --data-dir "./data" --public-only --schedule-cron "0 23 * * *"
 ```
 
-## 3. Declarative `.gitlytics.yml` Rules & Local Pre-Commit Risk Gate (`gitlytics v0.15.0+`)
+## 3. Declarative `.gitlytics.yml` Rules & Local Pre-Commit Risk Gate (`gitlytics v0.16.0+`)
 
 Create `.gitlytics.yml` (or `.gitlytics.yaml`) at the repository root (parsed safely with stdlib only, no PyYAML or `eval`):
 
@@ -91,7 +91,7 @@ gitlytics mcp --data-dir "./data" --readonly --lockdown --toolsets vault,git,wid
 ## 4. Local / Self-Hosted Dashboard
 
 ```bash
-pip install "gitlytics[dashboard]>=0.15.0"
+pip install "gitlytics[dashboard]>=0.16.0"
 
 # Safe default: loopback only (127.0.0.1:8000)
 gitlytics dashboard --data-dir "./data"

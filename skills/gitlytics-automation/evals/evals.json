@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "How do I run the Gitlytics dashboard locally against my archived ./data CSV folder, and what do I need to watch out for if I expose it on my LAN?",
-      "expected_output": "Explains pip install \"gitlytics[dashboard]>=0.15.0\", safe loopback default gitlytics dashboard --data-dir ./data, and warns that --public-bind disables preloaded tokens and requires an authenticated reverse proxy or private network.",
+      "expected_output": "Explains pip install \"gitlytics[dashboard]>=0.16.0\", safe loopback default gitlytics dashboard --data-dir ./data, and warns that --public-bind disables preloaded tokens and requires an authenticated reverse proxy or private network.",
       "files": [],
       "assertions": [
         "Mentions pip install \"gitlytics[dashboard]\"",

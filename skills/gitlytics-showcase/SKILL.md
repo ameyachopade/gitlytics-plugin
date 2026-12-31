@@ -11,6 +11,14 @@ user-invocable: true
 
 Create cohesive, server-validated README visuals (`https://api.gitlytics.dev`) and manage live Developer Portfolios (`https://portfolio.gitlytics.dev`) across `widgets`, `portfolio`, and `public_profile`.
 
+## Platform facts
+
+- Python CLI `gitlytics` 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`.
+- The plugin ships 7 Agent Skills: `gitlytics-setup`, `gitlytics-security`, `gitlytics-guard`, `gitlytics-triage`, `gitlytics-analytics`, `gitlytics-automation`, and `gitlytics-showcase`.
+- Hosted MCP exposes 1 unified Gitlytics MCP App with 4 views: Workspace & Triage, Guard & Security, Portfolio Preview, and Widget Studio.
+- Python local MCP exposes 11 `local_*` tools. Node local MCP exposes 10 `local_*` tools.
+- Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
+
 ## Non-Negotiable Rules
 
 1. **Discover before choosing.** Always call `widgets(action="catalog", ...)` (`sections=["cards","themes","variants","shapes"], compact=True` or `section="logos", queries=[...]` up to 25 terms per call) before picking any card ID, theme, visual variant (50 total: 25 Studio + 25 Shader), shape, or tech logo slug (200 verified icons). Never guess slugs like `nextjs` (use `nextdotjs`) or `vue` (use `vuedotjs`).
