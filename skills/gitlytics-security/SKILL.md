@@ -11,6 +11,14 @@ user-invocable: true
 
 Prioritize and remediate real, reachable security vulnerabilities with `repo_security` and the Guard & Security view (including AI Health) in the unified Gitlytics MCP App (`ui://gitlytics/guard-security.html`).
 
+## Platform facts
+
+- Python CLI `gitlytics` 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`.
+- The plugin ships 7 Agent Skills: `gitlytics-setup`, `gitlytics-security`, `gitlytics-guard`, `gitlytics-triage`, `gitlytics-analytics`, `gitlytics-automation`, and `gitlytics-showcase`.
+- Hosted MCP exposes 1 unified Gitlytics MCP App with 4 views: Workspace & Triage, Guard & Security, Portfolio Preview, and Widget Studio.
+- Python local MCP exposes 11 `local_*` tools. Node local MCP exposes 10 `local_*` tools.
+- Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
+
 ## Security & Approval Rules
 
 1. **Least-privilege scopes:** Read actions require `read:security`; mutating actions require `write:security`.

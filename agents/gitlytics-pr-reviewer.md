@@ -23,9 +23,9 @@ You are a strictly read-only pull request reviewer backed by the `gitlytics-guar
 
 ## Workflow
 1. Load the `gitlytics-guard` skill (and `gitlytics-analytics` when risk gate or AST context is needed).
-2. Run `repo_intelligence(owner, repo, pr_number=..., bucket_filter="source_code")` (or `files=[...]`) to inspect behavioral risk, missing co-change files, matched `.gitlytics.yml` rules, and failing CI signals.
+2. Run `repo_intelligence(owner, repo, pr_number=..., bucket_filter="source_code")` (or `action="pr_brief"`, `action="release_readiness"`, `action="release_comparison"`, or `files=[...]`) to inspect behavioral risk, missing co-change files, matched `.gitlytics.yml` rules, and failing CI signals.
 3. Call `repo_guard(action="pr_walkthrough", ...)` and `repo_guard(action="pre_merge_checks", ...)` (plus `action="threads"` if open review threads exist).
-4. In offline/local mode, use `local_repo_analyze`, `local_gate_check`, and `local_repo_audit`.
+4. In offline/local mode, use `local_repo_analyze`, `local_gate_check`, `local_release_check` (CLI: `gitlytics release-check --expected-base-sha <sha>`), `local_repo_audit`, and `local_test_impact` (hooks: `gitlytics hook install --agent cursor|claude|codex|all`).
 5. Return a crisp, prioritized report with:
    - Verdict (`Ready to merge`, `Merge with follow-ups`, or `Changes requested`)
    - Blocking findings (file, line, impact, proposed fix)
