@@ -41,7 +41,9 @@ pip install "gitlytics>=0.16.0" # or: npm install -g @gitlytics/cli
 gitlytics setup                 # interactive agent picker (supports --yes, --target, --toolset, --dry-run, --print-config, --uninstall)
 gitlytics doctor
 ```
-Add `[dataframe]` (`pip install "gitlytics[dataframe]>=0.16.0"`) only if pandas/numpy dataframe helpers are needed.
+Add `[dataframe]` (`pip install "gitlytics[dataframe]>=0.16.0"`) only if pandas/numpy dataframe helpers are needed. `[terminal]` (`pip install "gitlytics[terminal]>=0.16.0"`) is a zero-extra plain terminal view marker (no Textual).
+- `gitlytics init` preview exits `2`, `--dry-run` exits `0`, and `--apply` prints a first-run summary.
+- `import gitlytics` exposes typed lazy SDK exports for fast startup; set `GITLYTICS_GIT_CACHE=0` to disable the bounded HEAD/index-pure git cache.
 
 ### Step 3: Recommend Lean Toolsets & Hardening
 Match the endpoint or flags to the task so context stays small:

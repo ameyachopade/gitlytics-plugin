@@ -22,7 +22,7 @@ Create cohesive, server-validated README visuals (`https://api.gitlytics.dev`) a
 ## Non-Negotiable Rules
 
 1. **Discover before choosing.** Always call `widgets(action="catalog", ...)` (`sections=["cards","themes","variants","shapes"], compact=True` or `section="logos", queries=[...]` up to 25 terms per call) before picking any card ID, theme, visual variant (50 total: 25 Studio + 25 Shader), shape, or tech logo slug (200 verified icons). Never guess slugs like `nextjs` (use `nextdotjs`) or `vue` (use `vuedotjs`).
-2. **Validate every embed.** Generate single or batch (up to 30 items) SVG / 2x PNG URLs, Markdown, HTML, and dual-theme `<picture>` snippets through `widgets(action="embed", ...)` (or `local_widget_embed` offline). Never hand-craft query strings.
+2. **Validate every embed.** Generate single or batch (up to 30 items) SVG / 2x PNG URLs, Markdown, HTML, and dual-theme `<picture>` snippets through `widgets(action="embed", ...)` (or `local_widget_embed` offline; note Node `@gitlytics/cli` `local_widget_embed` supports `live_badge` metrics `views`, `clones`, and `stars`). Never hand-craft query strings.
 3. **Visual coherence.** Pick ONE unified theme family (or matched dark + light pair) and ONE primary visual variant across the same README via `defaults={...}`.
 4. **Portfolio write safety.** Reading `portfolio(action="get")` is read-only; **always ask for explicit human confirmation** before calling `portfolio(action="update")` or `portfolio(action="generate_brief")` (`write:portfolio`).
 5. **No auth needed for widgets.** `widgets` (`catalog`, `embed`, `studio`) and `public_profile` work with zero login.
@@ -32,7 +32,7 @@ Create cohesive, server-validated README visuals (`https://api.gitlytics.dev`) a
 ### A. README Cards & Badges (`widgets`)
 1. Inspect repository manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Dockerfile`, `.github/workflows/`) to detect the real stack, package names, and `owner/repo`.
 2. Call `widgets(action="catalog", section="logos", queries=[...])` once for all detected technologies, plus `sections=["cards", "themes", "variants", "shapes"], compact=True` if selecting card/theme styling.
-3. Call `widgets(action="embed", ...)` with `defaults` and `items=[...]` (`card`, `tech_badge`, `static_badge`, `live_badge` supporting `views`/`clones`/`stars`/`used_by`/`openssf`, `pypi_badge`, `npm_badge`, `skills_badge`, `logo`). Use `kind="static_badge"` for non-brand architecture concepts (e.g. `MCP`, `RAG`).
+3. Call `widgets(action="embed", ...)` with `defaults` and `items=[...]` (`card`, `tech_badge`, `static_badge`, `live_badge` supporting `views`/`clones`/`stars`/`used_by`/`openssf` in Cloud MCP and `views`/`clones`/`stars` in Node `@gitlytics/cli` `local_widget_embed`, `pypi_badge`, `npm_badge`, `skills_badge`, `logo`). Use `kind="static_badge"` for non-brand architecture concepts (e.g. `MCP`, `RAG`).
 4. To design interactively inside supported hosts, call `widgets(action="studio")` to open the Widget Studio view in the unified Gitlytics MCP App (`ui://gitlytics/badge-studio.html`).
 
 ### B. Developer Portfolio (`portfolio`)

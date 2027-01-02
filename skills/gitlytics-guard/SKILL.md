@@ -39,9 +39,9 @@ Deliver sharp, low-noise PR reviews using `repo_guard`, `repo_intelligence`, and
 
 ## Workflow
 
-1. Pull change risk context with `repo_intelligence(owner, repo, pr_number=..., bucket_filter="source_code")` (missing co-change files, matched `.gitlytics.yml` rules, failing CI).
+1. Pull change risk context with `repo_intelligence(owner, repo, pr_number=..., bucket_filter="source_code")` (or `action="pr_brief"`, `action="release_readiness"`, `action="release_comparison"` for structured briefs, missing co-change files, matched `.gitlytics.yml` rules, and failing CI).
 2. Read `repo_guard(action="policy", ...)`, `repo_guard(action="pr_walkthrough", ...)`, and `repo_guard(action="pre_merge_checks", ...)` (plus `action="threads"` if reviewing active discussions).
-3. In offline/local mode with no Cloud connection, fall back cleanly to `local_repo_analyze(staged=True)`, `local_gate_check`, `local_repo_audit`, and `local_test_impact`.
+3. In offline/local mode with no Cloud connection, fall back cleanly to `local_repo_analyze(staged=True)`, `local_gate_check`, `local_release_check` (CLI: `gitlytics release-check --expected-base-sha <sha>`), `local_repo_audit`, and `local_test_impact` (install agent hooks with `gitlytics hook install --agent cursor|claude|codex|all`).
 4. Report clearly:
    - Verdict (`Ready to merge`, `Merge with follow-ups`, or `Changes requested`)
    - Blocking findings (file, line, why it matters, proposed fix)

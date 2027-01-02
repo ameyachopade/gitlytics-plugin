@@ -13,11 +13,11 @@
 
 1. **Sudden View Spike + Flat Clones**: External link/post drove curiosity, but install steps or hero clarity did not convert visitors. Check `top_referrer` and suggest adding a quick-start block and clear badges.
 2. **Sudden Clone Spike + Flat Views**: CI pipeline, package build, or automated scraper polling the repo. Verify `unique_cloners` vs raw `clones`.
-3. **Steady Drop Over > 14 Days**: Check `last_synced_at` first to ensure it is not a sync gap, then call `repo_intelligence(owner, repo, days=30, compare_periods=True, include_releases=True)` to compare current vs preceding window deltas and release lift.
+3. **Steady Drop Over > 14 Days**: Check `last_synced_at` first to ensure it is not a sync gap, then call `repo_intelligence(owner, repo, days=30, compare_periods=True, include_releases=True)` to compare current vs preceding window deltas and release lift. Use `action="release_readiness"` / `action="release_comparison"` for release reviews, and `action="pr_brief"` for focused PR risk summaries.
 
 ## Pre-Edit Behavioral Risk Gate (`repo_intelligence(files=[...])` & `gitlytics analyze`)
 
-Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` or offline via `gitlytics v0.16.0+` (`local_repo_analyze(files=[...], response_format="concise")`, `local_gate_check`, `local_repo_audit`, or `gitlytics analyze --files ... --staged --json` / `gitlytics audit . --days 90 --json`):
+Before editing core or high-churn files, evaluate change risk via Cloud MCP `repo_intelligence(owner, repo, files=[...], bucket_filter="source_code")` (or structured actions `pr_brief`, `release_readiness`, `release_comparison`, `outcomes`) or offline via `gitlytics v0.16.0+` (`local_repo_analyze(files=[...], response_format="concise")`, `local_gate_check`, `local_repo_audit`, `local_test_impact`, or `gitlytics analyze --files ... --staged --json` / `gitlytics audit . --days 90 --json`):
 
 - **`risk_level` (`low` / `medium` / `high`)**: Aggregated from hotspot rank, 14-day rework rate, inactive primary author (knowledge loss), missing temporal co-change partners, matched `.gitlytics.yml` rules, and failing `head_ci_status`.
 - **`missing_cochange_files`**: Files historically edited alongside the target files (`coupling_ratio`, `shared_commits`) that are not yet in the planned change set.
@@ -38,13 +38,13 @@ Before editing core or high-churn files, evaluate change risk via Cloud MCP `rep
 ## MCP Toolsets & Request Security Policy Headers
 
 - **5 Composable Cloud Toolsets (`X-MCP-Toolsets` or `/mcp/x/{toolset}`):** `core`, `security`, `triage`, `showcase`, `docs`.
-- **`X-MCP-Readonly: true`**: Blocks write and live-refresh operations across `portfolio`, `repo_traffic(refresh=true)`, `repo_health(refresh=true)`, `repo_security`, `repo_guard`, and `workspace_triage` with `code="readonly_mode"`.
+- **`X-MCP-Readonly: true`**: Blocks write and live-refresh operations (including `write:refresh` calls) across `portfolio`, `repo_traffic(refresh=true)`, `repo_health(refresh=true)`, `repo_security`, `repo_guard`, and `workspace_triage` with `code="readonly_mode"`.
 - **`X-MCP-Lockdown: true`**: Prompt-injection defense for auditing untrusted repositories; redacts free-text prose (bios, commit/PR bodies, release notes, AI narratives) while preserving measured metrics and setting `meta.lockdown_applied: true`.
 
 ## Defeating GitHub's 14-Day Traffic Cliff
 
 ### Option A: Companion GitHub Action (Recommended for Cloudless Archiving)
-Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 0 1,8,15,22 * *`) using `ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` with a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
+Add `.github/workflows/gitlytics-traffic.yml` running on a 7-day cadence (`0 17 1,8,15,22 * *`) with `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2` and `ameyachopade/gitlytics-github-traffic-automation@dd5343ccd5c292bad69bddb4d755dd67c7cdf878 # v1.2.0` using a repository secret (`TRAFFIC_TOKEN` stored in GitHub Actions Secrets - never hardcoded) and `include_private: "false"`.
 
 ### Option B: Local Scheduled Cron & Pure-Git Analysis (`gitlytics v0.16.0+` CLI)
 ```bash

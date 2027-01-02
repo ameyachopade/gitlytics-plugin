@@ -63,7 +63,6 @@ ALLOWED_GITLYTICS_TOKENS = {
     "gitlytics-risk-gate",
     "gitlytics-signature-256",
     "gitlytics-traffic",
-    "gitlytics-v0140",
     "gitlytics-v0160",
 }
 REPO_REF_RE = re.compile(
@@ -95,6 +94,7 @@ CANONICAL_LOCAL_TOOLS = (
     "local_gate_check",
     "local_release_check",
     "local_repo_audit",
+    "local_test_impact",
     "local_widget_embed",
 )
 CANONICAL_CLOUD_TOOLSETS = ("core", "security", "triage", "showcase", "docs")

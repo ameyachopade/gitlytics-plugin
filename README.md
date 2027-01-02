@@ -116,6 +116,8 @@ For privacy-first users querying local `traffic_*.csv` archives or running pure-
 pip install "gitlytics>=0.16.0"
 # Optional pandas/numpy extra for dataframe workflows:
 # pip install "gitlytics[dataframe]>=0.16.0"
+# Optional zero-extra plain terminal view marker (no Textual):
+# pip install "gitlytics[terminal]>=0.16.0"
 export GITLYTICS_TOKEN="your_github_token_in_env"
 
 # Local stdio MCP server (zero extra MCP dependencies; 11 uniform local_* tools)
@@ -128,18 +130,21 @@ gitlytics mcp --data-dir ./data --readonly --lockdown --toolsets vault,git,widge
 gitlytics analyze . --files src/auth.py src/router.py --bucket source_code --profile auto --json
 gitlytics analyze . --staged --json
 gitlytics audit . --days 90 --json
+gitlytics release-check --expected-base-sha <sha>
+gitlytics init --dry-run   # exits 0 (preview without --dry-run exits 2; --apply prints first-run summary)
+gitlytics hook install --agent cursor|claude|codex|all
 ```
 
 **11 Uniform Local Stdio Tools (3 Local Toolsets):**
 * **`vault`:** `local_vault_summary`, `local_query_csv_vault`, `local_fetch_traffic`, `local_sync_archive`, `local_star_history`
 * **`git`:** `local_repo_analyze`, `local_gate_check`, `local_release_check`, `local_repo_audit`, `local_test_impact`
 * **`widgets`:** `local_widget_embed`
-* **CLI flags & env vars:** `--readonly`, `--lockdown`, `--toolsets` (`GITLYTICS_MCP_TOOLSETS`), `--exclude-tools` (`GITLYTICS_MCP_EXCLUDE_TOOLS`).
+* **CLI flags & env vars:** `--readonly`, `--lockdown`, `--toolsets` (`GITLYTICS_MCP_TOOLSETS`), `--exclude-tools` (`GITLYTICS_MCP_EXCLUDE_TOOLS`), `GITLYTICS_GIT_CACHE=0` (disables the bounded HEAD/index-pure git cache).
 * **Silent backward-compatible legacy aliases:** `local_build_widget_embed` and `local_build_widget_batch` route to `local_widget_embed`; `analyze_local_repo` and `local_analyze_repo` route to `local_repo_analyze`.
 
 Local analysis automatically loads declarative repository rules from `.gitlytics.yml` (or `.gitlytics.yaml`). See [mcp_config.local.json](mcp_config.local.json) for the local stdio configuration template.
 
-Python CLI `gitlytics` 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`. Node `@gitlytics/cli` exposes `analyze`, `fetch`, `sync`, `stars`, `dashboard`, `mcp`, and `setup`, plus 10 local MCP tools.
+Python CLI `gitlytics` 0.16.0 ships 26 commands (plus the `install-mcp` alias for `setup`): `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, and `vault`, along with typed lazy SDK exports, `[dataframe]` optional pandas/numpy deps, and the `[terminal]` zero-extra plain terminal view marker (no Textual). Node `@gitlytics/cli` exposes `analyze`, `fetch`, `sync`, `stars`, `dashboard`, `mcp`, and `setup`, plus 10 local MCP tools.
 
 ---
 
@@ -171,7 +176,7 @@ All 12 hosted tools (Streamable HTTP MCP `2025-06-18` / `2025-03-26`) return com
 | :--- | :--- | :--- |
 | `workspace_overview` | `read:traffic` | Aggregates connected repos, traffic totals, and anomaly signals (`action="overview"`, `include=["repos", "summary", "anomalies"]`), checks connection status (`action="connection_status"`), or builds a single-call executive brief (`action="repo_brief"` combining traffic, health, security, and guard status). Supports optional `org` rollup filter and `include_health=true` (`read:analysis`). |
 | `repo_traffic` | `read:traffic` (`write:refresh` to sync) | Queries archived views, unique visitors, clones, referrers, and top paths (up to 365 days; `daily`, `weekly`, or `summary`; `response_format` + `limit`/`cursor`), or triggers an on-demand cooldown-bounded refresh (`refresh=true`, 5m cooldown). |
-| `repo_intelligence` | `read:traffic` (`read:analysis` enriches findings) | Runs the **Pre-Edit Behavioral Risk Gate** (`files=[...]` 1..50 paths or `pr_number`, plus `bucket_filter="source_code"|"tests"|"docs"|"config_manifest"|"generated_vendor"|"all"` returning `risk_level`, `file_profiles`, `missing_cochange_files`, `matched_rules`, `suggested_reviewers`, `head_ci_status`, AST cyclic dependency & God Module signals, `guardrail_checks`), **DORA delivery metrics** (`include_dora=true`), **PR review triage & CODEOWNERS drift** (`include_pr_triage=true`), **Security/SBOM posture** (`include_security=true`), **CI Observability** (`failed_step`), **CHAOSS community health**, **Issue Context Pack** (`issue_number`), **period-over-period comparison** (`compare_periods=true`), traffic anomalies, 7d pre/post release impact (`include_releases`, `release_tag`), 8-check OSS readiness (`include_readiness`), and linked package telemetry (`include_packages`). |
+| `repo_intelligence` | `read:traffic` (`read:analysis` enriches findings) | Runs the **Pre-Edit Behavioral Risk Gate** (`files=[...]` 1..50 paths or `pr_number`, plus `bucket_filter="source_code"|"tests"|"docs"|"config_manifest"|"generated_vendor"|"all"` returning `risk_level`, `file_profiles`, `missing_cochange_files`, `matched_rules`, `suggested_reviewers`, `head_ci_status`, AST cyclic dependency & God Module signals, `guardrail_checks`), structured **actions** (`pr_brief`, `release_readiness`, `release_comparison`, `outcomes`), **DORA delivery metrics** (`include_dora=true`), **PR review triage & CODEOWNERS drift** (`include_pr_triage=true`), **Security/SBOM posture** (`include_security=true`), **CI Observability** (`failed_step`), **CHAOSS community health**, **Issue Context Pack** (`issue_number`), **period-over-period comparison** (`compare_periods=true`), traffic anomalies, 7d pre/post release impact (`include_releases`, `release_tag`), 8-check OSS readiness (`include_readiness`), and linked package telemetry (`include_packages`). |
 | `repo_health` | `read:analysis` (`write:refresh` to run) | Reads the unified **4-pillar health scorecard** (`health_score_breakdown` tailored to `solo_oss` or `team` profile modes), explicit **Measured vs AI Synthesis provenance** (`provenance.metrics="measured"`, `provenance.narrative="ai_synthesis"|"stale_ai_synthesis"|"deterministic_fallback"`), `working_agreements`, `deterministic_recommendations`, `engineering_findings`, `score_history`, and `progress_since_last` (`include_history`, `response_format`, `limit`/`cursor`), or runs a fresh audit (`refresh=true`, 6h cooldown). |
 | `repo_security` | `read:security` (`write:security` to mutate) | Inspects Deep Scan findings, supply chain advisories, workspace-wide SBOM package impact (`action="supply_chain_impact"`), SARIF 2.1.0 exports (`action="sarif"`), and suppression learnings (`action="learnings"`), or triggers/cancels scans (`action="trigger_scan"`, `action="cancel_scan"`), updates findings (`action="update_finding"`), generates fixes (`action="generate_fix"`), and opens Fix PRs (`action="create_fix_pr"`). |
 | `repo_guard` | `read:guard` (`write:guard` to mutate) | Reads repository guard policies (`action="policy"`), review threads (`action="threads"`), PR walkthroughs (`action="pr_walkthrough"`), and pre-merge checks (`action="pre_merge_checks"`), or runs guard checks (`action="run"`), posts review suggestions (`action="post_suggestion"`), and opens Fix PRs (`action="create_fix_pr"`). |

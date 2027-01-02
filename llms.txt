@@ -21,9 +21,9 @@ Install with `npx skills add ameyachopade/gitlytics-plugin -g`.
 - Cloud OAuth: `https://api.gitlytics.dev/mcp-oauth`
 - Cloud public / API key: `https://api.gitlytics.dev/mcp`
 - Toolsets: `https://api.gitlytics.dev/mcp/x/{toolset}` (`core`, `security`, `triage`, `showcase`, `docs`)
-- 12 canonical Cloud tools and 1 unified Gitlytics MCP App with 4 views.
-- Optional local stdio MCP requires Python `gitlytics` v0.16.0+ and exposes 11 uniform `local_*` tools. Node local MCP exposes 10 tools.
-- Python CLI 0.16.0 ships 26 commands: `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook`, `test-impact`, `mcp`, `release-check`, `coverage`, `setup`, `init`, `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, `vault`.
+- 12 canonical Cloud tools (including `repo_intelligence` actions `pr_brief`, `release_readiness`, `release_comparison`, and `outcomes`) and 1 unified Gitlytics MCP App with 4 views.
+- Optional local stdio MCP requires Python `gitlytics` v0.16.0+ and exposes 11 uniform `local_*` tools (set `GITLYTICS_GIT_CACHE=0` to disable the bounded HEAD/index-pure git cache). Node local MCP exposes 10 tools.
+- Python CLI 0.16.0 ships 26 commands (plus `install-mcp` alias): `gate`, `fetch`, `sync`, `dashboard`, `stars`, `doctor`, `report`, `analyze`, `audit`, `hook` (`install --agent cursor|claude|codex|all`), `test-impact`, `mcp`, `release-check` (`--expected-base-sha`), `coverage`, `setup`, `init` (preview exits `2`, `--dry-run` exits `0`, `--apply` prints first-run summary), `context`, `explain-risk`, `changes`, `hotspots`, `ownership`, `coupling`, `compare`, `summary`, `workspace`, `vault`. Includes typed lazy SDK exports, `[dataframe]` optional extra, and `[terminal]` zero-extra plain terminal view marker (no Textual).
 - Hosted workspace capabilities start on by default. Workspace admins can disable a module with an explicit override.
 
 ## Related public surfaces
